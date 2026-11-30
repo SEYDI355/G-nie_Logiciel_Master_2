@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Suivi : Tardigrade Biological Mapping{% endblock %}
+{% block content %}
+<div class="deux">
+  <section class="panel">
+    <h1>Ajouter une opération</h1>
+    <p class="muted">Notez ce que vous avez fait pour pouvoir le retrouver et le reproduire.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="champ">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <p><button type="submit" class="btn">Ajouter au suivi</button></p>
+    </form>
+  </section>
+
+  <section>
+    <div class="entete-liste">
+      <h2>Journal des opérations</h2>
+      <a href="{% url 'notre_application:suivi_export' %}">Exporter en CSV</a>
+    </div>
+    <p class="puces">
+      <a href="{% url 'notre_application:suivi' %}"{% if not type_filtre %} aria-current="true"{% endif %}>Toutes</a>
+      {% for valeur, libelle in types %}
+        <a href="?type={{ valeur }}"{% if type_filtre == valeur %} aria-current="true"{% endif %}>{{ libelle }}</a>
+      {% endfor %}
+    </p>
+    {% if operations %}
+      <ul class="journal">
+        {% for o in operations %}
+          <li>
+            <time datetime="{{ o.created_at|date:'c' }}">{{ o.created_at|date:"d/m/Y H:i" }}</time>
+            <div>
+              <span class="badge badge-{{ o.type }}">{{ o.get_type_display }}</span>
+              <strong>{{ o.description }}</strong>
+              {% if o.dataset %}<p class="muted">Jeu de données : {{ o.dataset.name }}</p>{% endif %}
+              {% if o.auteur %}<p class="muted">Par {{ o.auteur }}</p>{% endif %}
+              {% if o.details %}<p class="details">{{ o.details }}</p>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Aucune opération enregistrée pour le moment.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

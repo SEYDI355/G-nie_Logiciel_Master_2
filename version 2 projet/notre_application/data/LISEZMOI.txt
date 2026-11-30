@@ -1,0 +1,4 @@
+Dossier des fichiers de données facultatifs.
+
+kegg_compounds.tsv : noms des composés KEGG (ID<tab>noms). Créé par scripts/completer_noms_kegg.py.
+Le site et scripts/preparer_reseau_3d.py l'utilisent s'il est présent.

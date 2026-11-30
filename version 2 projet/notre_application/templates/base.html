@@ -1,0 +1,55 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tardigrade Biological Mapping{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{% static 'images/logo-tbm-icone.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2d6">
+</head>
+<body class="{% block classe_corps %}{% endblock %}">
+  {% block fond %}<canvas id="fond-3d" aria-hidden="true"></canvas>{% endblock %}
+
+  <header class="entete">
+    <a class="marque" href="{% url 'notre_application:accueil' %}">
+      <img src="{% static 'images/logo-tbm.png' %}" alt="" width="92" height="48">
+      <span class="marque-texte">
+        <strong>Tardigrade</strong>
+        <span>Biological Mapping</span>
+      </span>
+    </a>
+    <nav class="menu">
+      <a href="{% url 'notre_application:accueil' %}"{% if request.resolver_match.url_name == 'accueil' or request.resolver_match.url_name == 'accueil_html' %} aria-current="page"{% endif %}>Accueil</a>
+      <a href="{% url 'notre_application:suivi' %}"{% if request.resolver_match.url_name == 'suivi' %} aria-current="page"{% endif %}>Suivi</a>
+    </nav>
+  </header>
+  <main class="contenu">
+    {% for message in messages %}<p class="msg {{ message.tags }}">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="panneau-3d" id="panneau-3d" hidden>
+    <div class="panneau-3d-tete">
+      <div class="niveaux" role="group" aria-label="Niveau de zoom">
+        <button type="button" data-niveau="0" aria-pressed="true">Organisme</button>
+        <button type="button" data-niveau="1" aria-pressed="false">Cellules</button>
+        <button type="button" data-niveau="2" aria-pressed="false">Voies métaboliques</button>
+      </div>
+      <button type="button" class="btn btn-secondaire" id="quitter-3d">Quitter l’exploration</button>
+    </div>
+    <div class="panneau-3d-info" aria-live="polite">
+      <h2 id="titre-niveau"></h2>
+      <p id="texte-niveau"></p>
+      <ul class="legende-voies" id="legende-voies" hidden></ul>
+      <p class="aide-3d">Faites glisser pour faire tourner la vue.</p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="{% static 'javascript/tardigrade.js' %}?v=2d6"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

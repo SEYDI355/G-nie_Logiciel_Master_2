@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fonctionnalités : Tardigrade Biological Mapping{% endblock %}
+{% block fond %}{% endblock %}
+{% block classe_corps %}page-labo{% endblock %}
+
+{% block content %}
+<div class="labo" id="labo" data-reseau="{% static 'data/reseau_3d.json' %}" data-noms="{% url 'notre_application:api_noms_kegg' %}"
+     {% if dataset %}data-mesures="{% url 'notre_application:api_mesures' dataset.pk %}" data-volcano="{% url 'notre_application:api_volcano' dataset.pk %}" data-heatmap="{% url 'notre_application:api_heatmap' dataset.pk %}"{% endif %}>
+
+  <!-- À GAUCHE : figures et conditions -->
+  <aside class="labo-gauche panel" aria-label="Analyses">
+    <h1>Réseau métabolique</h1>
+    <p class="muted">Tous les métabolites du réseau KEGG de <em>Paramacrobiotus metropolitanus</em>.</p>
+
+    <div class="groupe-outils" role="group" aria-label="Figure affichée">
+      <button type="button" class="outil" data-outil="reseau" aria-pressed="true">Réseau 3D</button>
+      <button type="button" class="outil-2d" id="ouvrir-2d" aria-pressed="false"{% if not dataset %} disabled{% endif %}>Réseau 2D</button>
+      <button type="button" class="outil" data-outil="volcano" aria-pressed="false"{% if not dataset %} disabled{% endif %}>Volcano plot</button>
+      <button type="button" class="outil" data-outil="heatmap" aria-pressed="false"{% if not dataset %} disabled{% endif %}>Heatmap</button>
+    </div>
+
+    <fieldset class="groupe-conditions" id="groupe-conditions"{% if not dataset %} disabled{% endif %}>
+      <legend>Condition étudiée</legend>
+      <label class="ligne"><input type="radio" name="vue" value="ref"> <span id="lib-ref">Condition de référence</span></label>
+      <label class="ligne"><input type="radio" name="vue" value="cond"> <span id="lib-cond">Condition comparée</span></label>
+      <label class="ligne"><input type="radio" name="vue" value="cmp" checked> Comparaison des deux</label>
+     <!-- <label for="cond-comparee">Condition comparée</label> -->
+      <select id="cond-comparee"></select>
+      <p class="aide-champ" id="aide-condition">Importez ou chargez un jeu de données pour comparer deux conditions.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Affichage</legend>
+      <label for="filtre-voie">Voie métabolique</label>
+      <select id="filtre-voie"><option value="-1">Toutes les voies</option></select>
+      <label class="ligne"><input type="checkbox" id="opt-reactions"> Ajouter les réactions (enzymes)</label>
+      <label class="ligne"><input type="checkbox" id="opt-masquer"> Masquer ce qui n’est pas concerné</label>
+      <label class="ligne"><input type="checkbox" id="opt-rotation"> Rotation automatique</label>
+      <button type="button" class="btn btn-secondaire btn-petit" id="recentrer">Recentrer la vue</button>
+    </fieldset>
+
+    <div id="legende" class="legende-reseau" aria-label="Légende"></div>
+  </aside>
+
+  <!-- AU CENTRE : le réseau en 3D (ou la figure choisie) -->
+  <section class="labo-centre" aria-label="Visualisation">
+    <div class="barre-reseau">
+      <label for="recherche" class="sr-only">Chercher un métabolite</label>
+      <input type="search" id="recherche" list="liste-metabolites" placeholder="Chercher un métabolite (nom ou C00031)" autocomplete="off">
+      <datalist id="liste-metabolites"></datalist>
+      <span id="info-reseau" class="muted"></span>
+    </div>
+    <div class="scene" id="scene">
+      <canvas id="canvas-reseau" tabindex="0" aria-label="Réseau 3D des métabolites : glisser pour tourner, molette pour zoomer"></canvas>
+      <div id="etiquettes" class="etiquettes" aria-hidden="true"></div>
+      <p id="message-scene" class="message-scene">Chargement du réseau…</p>
+      <p class="aide-scene">Glisser : tourner · Molette : zoom · Maj + glisser : déplacer · Clic : détails</p>
+    </div>
+    <div class="vue-figure" id="vue-figure" hidden>
+      <div class="vue-figure-tete">
+        <h2 id="titre-figure"></h2>
+        <button type="button" class="btn btn-secondaire btn-petit" id="fermer-figure">Retour au réseau</button>
+      </div>
+      <div id="graphe-plotly" role="img" aria-label="Figure"></div>
+    </div>
+
+    {% if dataset %}
+    <!-- Réseau 2D (Cytoscape.js) : contenu du réseau de l'équipe, repris tel quel -->
+    <section class="vue-reseau2d" id="tab-network" hidden
+      data-kegg-url="{% url 'notre_application:api_reseau2d' %}"
+      data-measurements-url="{% url 'notre_application:api_mesures_2d' dataset.pk %}">
+      <div class="vue-figure-tete">
+        <h2>Réseau métabolique 2D</h2>
+        <button type="button" class="btn btn-secondaire btn-petit" id="fermer-2d">Retour au réseau 3D</button>
+      </div>
+      <p class="muted" id="info-vue-2d" style="margin: 0 0 10px;"></p>
+
+      <div class="net-toolbar">
+        <label>Condition
+          <select id="netConditionSelect"></select>
+        </label>
+        <label>Voie KEGG
+          <select id="netPathwaySelect"></select>
+        </label>
+        <label>Mode du graphe
+          <select id="netGraphMode">
+            <option value="bipartite">Biparti (Métabolites + Réactions)</option>
+            <option value="monopartite">Monoparti (Métabolites seuls)</option>
+          </select>
+        </label>
+        <label>Disposition
+          <select id="netLayoutSelect">
+            <option value="preset">Coordonnées KEGG (par voie)</option>
+            <option value="cose">Force (CoSE)</option>
+            <option value="concentric">Concentrique (Centralité)</option>
+            <option value="breadthfirst">Hiérarchique</option>
+          </select>
+        </label>
+        <label>Couleur
+          <select id="netColorMode">
+            <option value="log2fc">Log2 Fold Change (Bleu / Rouge)</option>
+            <option value="value">Abondance moyenne</option>
+            <option value="default">Mesuré vs Inféré (KEGG)</option>
+            <option value="betweenness">Centralité NetworkX (Hubs)</option>
+          </select>
+        </label>
+        <label>Taille
+          <select id="netSizeMode">
+            <option value="log2fc">Proportionnelle à |Log2FC|</option>
+            <option value="value">Proportionnelle à l'abondance</option>
+            <option value="degree">Proportionnelle au degré</option>
+            <option value="fixed">Fixe</option>
+          </select>
+        </label>
+        <label>Recherche
+          <input type="text" id="netSearchInput" placeholder="C01083, Trehalose, R00...">
+        </label>
+        <label class="inline-check">
+          <input type="checkbox" id="netHideCurrency" checked> Masquer cofacteurs
+        </label>
+        <label class="inline-check">
+          <input type="checkbox" id="netOnlyPmeo"> pmeo uniquement
+        </label>
+        <div class="net-actions">
+          <button type="button" id="netFitBtn" class="btn btn-sm">Recentrer</button>
+          <button type="button" id="netExportBtn" class="btn btn-secondaire btn-sm">Export PNG</button>
+        </div>
+      </div>
+
+      <p id="net-summary" class="muted" style="margin-bottom: 10px;">Ouvrez cet onglet pour charger le réseau métabolique KEGG.</p>
+
+      <div class="net-layout">
+        <div>
+          <div id="network-cy"></div>
+          <div id="net-legend" class="legend"></div>
+        </div>
+        <aside class="net-inspector">
+          <h3>Inspecteur d'élément</h3>
+          <div id="net-details" class="muted">Cliquez sur un métabolite, une réaction ou une arête pour afficher ses mesures et annotations KEGG.</div>
+        </aside>
+      </div>
+    </section>
+    {% endif %}
+  </section>
+
+  <!-- À DROITE : la partie « données » -->
+  <aside class="labo-droite panel" aria-label="Données">
+    <h2>Données</h2>
+    {% if datasets %}
+      <form method="get" class="champ">
+        <label for="choix-jeu">Jeu de données</label>
+        <select id="choix-jeu" name="jeu" onchange="this.form.submit()">
+          {% for d in datasets %}<option value="{{ d.pk }}"{% if dataset and d.pk == dataset.pk %} selected{% endif %}>{{ d.name }}</option>{% endfor %}
+        </select>
+        <noscript><button type="submit" class="btn btn-petit">Afficher</button></noscript>
+      </form>
+    {% endif %}
+
+    {% if dataset %}
+      <dl class="resume" id="resume"><dt>Fichier</dt><dd>{{ dataset.n_lignes|default_if_none:"?" }} lignes, {{ dataset.n_colonnes|default_if_none:"?" }} colonnes</dd></dl>
+      <form method="post" action="{% url 'notre_application:supprimer' dataset.pk %}" onsubmit="return confirm('Supprimer ce jeu de données et ses fichiers ?');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondaire btn-petit">Supprimer ce jeu</button>
+      </form>
+    {% else %}
+      <p class="muted">Aucun jeu de données. Importez deux fichiers CSV, ou chargez la démonstration, pour comparer deux conditions (par exemple actif et dormance).</p>
+    {% endif %}
+
+    <details class="import"{% if import_ouvert or not dataset %} open{% endif %}>
+      <summary>Importer des fichiers CSV</summary>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          <div class="champ{% if field.field.widget.input_type == 'file' %} zone-depot{% endif %}">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<p class="aide-champ">{{ field.help_text }}</p>{% endif %}
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-petit">Importer et analyser</button>
+      </form>
+    </details>
+    <form method="post" action="{% url 'notre_application:demo' %}" class="bloc-demo">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-secondaire btn-petit">Charger la démonstration (données simulées)</button>
+    </form>
+
+    <section class="detail" aria-live="polite">
+      <h2>Métabolite sélectionné</h2>
+      <div id="detail-contenu"><p class="muted">Cliquez sur un point du réseau.</p></div>
+    </section>
+
+    <section>
+      <h2 id="titre-top">Les plus connectés</h2>
+      <ol id="top-liste" class="top-list"></ol>
+    </section>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="{% static 'javascript/reseau3d.js' %}?v=2d6"></script>
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="{% static 'javascript/cytoscape_network.js' %}?v=2d6"></script>
+<script src="{% static 'javascript/reseau2d.js' %}?v=2d6"></script>
+{% endblock %}

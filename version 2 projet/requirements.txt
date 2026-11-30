@@ -1,0 +1,7 @@
+Django>=5.0
+pandas
+numpy
+scipy
+networkx
+Biopython
+requests
