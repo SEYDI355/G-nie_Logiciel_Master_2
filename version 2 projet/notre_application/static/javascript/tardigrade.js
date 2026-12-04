@@ -279,12 +279,32 @@
   var camPos = new THREE.Vector3(0, 1.4, 9), camLook = new THREE.Vector3(0, 0, 0);
   var camCible = new THREE.Vector3(), lookCible = new THREE.Vector3(), mondeV = new THREE.Vector3();
 
-  function ratio() { return window.innerWidth / window.innerHeight; }
-  function decalageX() { return explore ? 0 : (ratio() > 1.2 ? -0.8 : 0); }
+  var cadre = document.getElementById('cadre-3d');
+  var derniereL = 0, derniereH = 0, finZoomTimer = null;
+
+  function placerSurCadre() {
+    if (!cadre || explore) { return; }
+    var rect = cadre.getBoundingClientRect();
+    canvas.style.left = rect.left + 'px';
+    canvas.style.top = rect.top + 'px';
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+    canvas.style.borderRadius = getComputedStyle(cadre).borderRadius || '0px';
+  }
+  if (cadre) {
+    canvas.classList.add('cadre-actif');
+    placerSurCadre();
+  }
+
+  function ratio() {
+    if (cadre && derniereL > 0 && derniereH > 0) { return derniereL / derniereH; }
+    return window.innerWidth / Math.max(1, window.innerHeight);
+  }
+  function decalageX() { return (explore || cadre) ? 0 : (ratio() > 1.2 ? -0.8 : 0); }
 
   function viserCamera() {
     var r = ratio();
-    var d0 = r < 1 ? 9 / r : 9;
+    var d0 = r < 1 ? Math.max(8.5, 9.4 / r) : (cadre && !explore ? 8.0 : 9);
     if (niveau === 0) { camCible.set(0, 1.4, d0); lookCible.set(0, 0, 0); }
     else if (niveau === 1) { camCible.set(0, 0.7, d0 * 0.6); lookCible.set(0, 0, 0); }
     else {
@@ -343,22 +363,35 @@
     camera.lookAt(camLook);
   }
 
-  function ajuster() {
-    var l = window.innerWidth, h = window.innerHeight;
+  function syncTaille() {
+    var l = cadre ? Math.max(1, Math.round(canvas.clientWidth)) : window.innerWidth;
+    var h = cadre ? Math.max(1, Math.round(canvas.clientHeight)) : window.innerHeight;
+    if (l === derniereL && h === derniereH) { return; }
+    derniereL = l; derniereH = h;
     renderer.setSize(l, h, false);
     camera.aspect = l / h;
     camera.updateProjectionMatrix();
+  }
+
+  function ajuster() {
+    placerSurCadre();
+    syncTaille();
     if (reduit) { rafraichir(); }
   }
-  function rafraichir() { avancer(10, 0, false); renderer.render(scene, camera); }
+  function rafraichir() { syncTaille(); avancer(10, 0, false); renderer.render(scene, camera); }
 
   window.addEventListener('resize', ajuster);
+  if (cadre) {
+    window.addEventListener('scroll', placerSurCadre, { passive: true });
+    if (window.ResizeObserver) { new ResizeObserver(ajuster).observe(cadre); }
+  }
   ajuster();
   if (reduit) { rafraichir(); }
   else {
     var horloge = new THREE.Clock();
     var boucle = function () {
       var dt = Math.min(horloge.getDelta(), 0.1);
+      syncTaille();
       avancer(dt, horloge.elapsedTime, true);
       renderer.render(scene, camera);
       requestAnimationFrame(boucle);
@@ -403,6 +436,20 @@
   }
   function ouvrirExploration() {
     explore = true;
+    clearTimeout(finZoomTimer);
+    if (cadre) {
+      placerSurCadre();
+      void canvas.offsetWidth;
+      canvas.classList.add('zoom-3d');
+      canvas.style.left = '0px';
+      canvas.style.top = '0px';
+      canvas.style.width = '100vw';
+      canvas.style.height = '100vh';
+      canvas.style.borderRadius = '0px';
+      finZoomTimer = setTimeout(function () {
+        if (explore) { canvas.classList.remove('zoom-3d'); syncTaille(); }
+      }, 480);
+    }
     document.body.classList.add('explorer');
     panneau.hidden = false;
     definirNiveau(0);
@@ -411,8 +458,16 @@
   function fermerExploration() {
     explore = false;
     niveau = 0;
+    clearTimeout(finZoomTimer);
     document.body.classList.remove('explorer');
     panneau.hidden = true;
+    if (cadre) {
+      canvas.classList.add('zoom-3d');
+      placerSurCadre();
+      finZoomTimer = setTimeout(function () {
+        if (!explore) { canvas.classList.remove('zoom-3d'); ajuster(); }
+      }, 480);
+    }
     if (ouvrir) { ouvrir.focus(); }
     if (reduit) { rafraichir(); }
   }

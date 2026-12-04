@@ -10,14 +10,37 @@
 
   <!-- À GAUCHE : figures et conditions -->
   <aside class="labo-gauche panel" aria-label="Analyses">
-    <h1>Réseau métabolique</h1>
-    <p class="muted">Tous les métabolites du réseau KEGG de <em>Paramacrobiotus metropolitanus</em>.</p>
+    <div class="labo-panneau-tete">
+      <span class="fonction-etiquette">Visualisation</span>
+      <h1>Réseau métabolique</h1>
+      <p class="muted">Métabolites KEGG de <em>Paramacrobiotus metropolitanus</em>.</p>
+    </div>
 
     <div class="groupe-outils" role="group" aria-label="Figure affichée">
-      <button type="button" class="outil" data-outil="reseau" aria-pressed="true">Réseau 3D</button>
-      <button type="button" class="outil-2d" id="ouvrir-2d" aria-pressed="false"{% if not dataset %} disabled{% endif %}>Réseau 2D</button>
-      <button type="button" class="outil" data-outil="volcano" aria-pressed="false"{% if not dataset %} disabled{% endif %}>Volcano plot</button>
-      <button type="button" class="outil" data-outil="heatmap" aria-pressed="false"{% if not dataset %} disabled{% endif %}>Heatmap</button>
+      <button type="button" class="outil" data-outil="reseau" aria-pressed="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 22V12"/><path d="m21 7-9 5-9-5"/>
+        </svg>
+        <span>Réseau 3D</span>
+      </button>
+      <button type="button" class="outil-2d" id="ouvrir-2d" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.5 7 6.5 15.8M13.5 7l4 8.8M7.5 18h9"/>
+        </svg>
+        <span>Réseau 2D</span>
+      </button>
+      <button type="button" class="outil" data-outil="volcano" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/><circle cx="11" cy="10" r="1.4" fill="currentColor"/>
+        </svg>
+        <span>Volcano plot</span>
+      </button>
+      <button type="button" class="outil" data-outil="heatmap" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span>Heatmap</span>
+      </button>
     </div>
 
     <fieldset class="groupe-conditions" id="groupe-conditions"{% if not dataset %} disabled{% endif %}>
@@ -37,7 +60,7 @@
       <label class="ligne"><input type="checkbox" id="opt-reactions"> Ajouter les réactions (enzymes)</label>
       <label class="ligne"><input type="checkbox" id="opt-masquer"> Masquer ce qui n’est pas concerné</label>
       <label class="ligne"><input type="checkbox" id="opt-rotation"> Rotation automatique</label>
-      <button type="button" class="btn btn-secondaire btn-petit" id="recentrer">Recentrer la vue</button>
+      <button type="button" class="btn btn-secondaire btn-petit btn-plein" id="recentrer">Recentrer la vue</button>
     </fieldset>
 
     <div id="legende" class="legende-reseau" aria-label="Légende"></div>
@@ -46,10 +69,15 @@
   <!-- AU CENTRE : le réseau en 3D (ou la figure choisie) -->
   <section class="labo-centre" aria-label="Visualisation">
     <div class="barre-reseau">
-      <label for="recherche" class="sr-only">Chercher un métabolite</label>
-      <input type="search" id="recherche" list="liste-metabolites" placeholder="Chercher un métabolite (nom ou C00031)" autocomplete="off">
+      <div class="recherche-boite">
+        <svg class="recherche-icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <label for="recherche" class="sr-only">Chercher un métabolite</label>
+        <input type="search" id="recherche" list="liste-metabolites" placeholder="Chercher un métabolite (nom ou C00031)" autocomplete="off">
+      </div>
       <datalist id="liste-metabolites"></datalist>
-      <span id="info-reseau" class="muted"></span>
+      <span id="info-reseau" class="info-pill muted"></span>
     </div>
     <div class="scene" id="scene">
       <canvas id="canvas-reseau" tabindex="0" aria-label="Réseau 3D des métabolites : glisser pour tourner, molette pour zoomer"></canvas>
@@ -146,7 +174,10 @@
 
   <!-- À DROITE : la partie « données » -->
   <aside class="labo-droite panel" aria-label="Données">
-    <h2>Données</h2>
+    <div class="labo-panneau-tete">
+      <span class="fonction-etiquette">Jeux &amp; Inspecteur</span>
+      <h2>Données</h2>
+    </div>
     {% if datasets %}
       <form method="get" class="champ">
         <label for="choix-jeu">Jeu de données</label>
@@ -161,7 +192,7 @@
       <dl class="resume" id="resume"><dt>Fichier</dt><dd>{{ dataset.n_lignes|default_if_none:"?" }} lignes, {{ dataset.n_colonnes|default_if_none:"?" }} colonnes</dd></dl>
       <form method="post" action="{% url 'notre_application:supprimer' dataset.pk %}" onsubmit="return confirm('Supprimer ce jeu de données et ses fichiers ?');">
         {% csrf_token %}
-        <button type="submit" class="btn btn-secondaire btn-petit">Supprimer ce jeu</button>
+        <button type="submit" class="btn btn-secondaire btn-petit btn-danger-subtil btn-plein">Supprimer ce jeu</button>
       </form>
     {% else %}
       <p class="muted">Aucun jeu de données. Importez deux fichiers CSV, ou chargez la démonstration, pour comparer deux conditions (par exemple actif et dormance).</p>
@@ -180,12 +211,12 @@
             {{ field.errors }}
           </div>
         {% endfor %}
-        <button type="submit" class="btn btn-petit">Importer et analyser</button>
+        <button type="submit" class="btn btn-petit btn-plein">Importer et analyser</button>
       </form>
     </details>
     <form method="post" action="{% url 'notre_application:demo' %}" class="bloc-demo">
       {% csrf_token %}
-      <button type="submit" class="btn btn-secondaire btn-petit">Charger la démonstration (données simulées)</button>
+      <button type="submit" class="btn btn-secondaire btn-petit btn-plein">Charger la démonstration (données simulées)</button>
     </form>
 
     <section class="detail" aria-live="polite">
@@ -193,7 +224,7 @@
       <div id="detail-contenu"><p class="muted">Cliquez sur un point du réseau.</p></div>
     </section>
 
-    <section>
+    <section class="top-section">
       <h2 id="titre-top">Les plus connectés</h2>
       <ol id="top-liste" class="top-list"></ol>
     </section>

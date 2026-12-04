@@ -6,30 +6,55 @@
   <title>{% block title %}Tardigrade Biological Mapping{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="{% static 'images/logo-tbm-icone.png' %}">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2d6">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3d1">
 </head>
 <body class="{% block classe_corps %}{% endblock %}">
   {% block fond %}<canvas id="fond-3d" aria-hidden="true"></canvas>{% endblock %}
 
   <header class="entete">
-    <a class="marque" href="{% url 'notre_application:accueil' %}">
-      <img src="{% static 'images/logo-tbm.png' %}" alt="" width="92" height="48">
-      <span class="marque-texte">
-        <strong>Tardigrade</strong>
-        <span>Biological Mapping</span>
-      </span>
-    </a>
-    <nav class="menu">
-      <a href="{% url 'notre_application:accueil' %}"{% if request.resolver_match.url_name == 'accueil' or request.resolver_match.url_name == 'accueil_html' %} aria-current="page"{% endif %}>Accueil</a>
-      <a href="{% url 'notre_application:suivi' %}"{% if request.resolver_match.url_name == 'suivi' %} aria-current="page"{% endif %}>Suivi</a>
-    </nav>
+    <div class="entete-interieur">
+      <a class="marque" href="{% url 'notre_application:accueil' %}">
+        <img src="{% static 'images/logo-tbm.png' %}" alt="" width="92" height="48">
+        <span class="marque-texte">
+          <strong>Tardigrade</strong>
+          <span>Biological Mapping</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="{% url 'notre_application:accueil' %}"{% if request.resolver_match.url_name == 'accueil' or request.resolver_match.url_name == 'accueil_html' %} aria-current="page"{% endif %}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span>Accueil</span>
+        </a>
+        <a href="{% url 'notre_application:suivi' %}"{% if request.resolver_match.url_name == 'suivi' %} aria-current="page"{% endif %}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="M9 12h6M9 16h4"/>
+          </svg>
+          <span>Suivi</span>
+        </a>
+      </nav>
+    </div>
   </header>
   <main class="contenu">
     {% for message in messages %}<p class="msg {{ message.tags }}">{{ message }}</p>{% endfor %}
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="pied-page">
+    <div class="pied-interieur">
+      <span><strong>Tardigrade Biological Mapping</strong> · Exploration métabolomique KEGG</span>
+      <span class="pied-liens">
+        <a href="{% url 'notre_application:accueil' %}">Accueil</a>
+        <a href="{% url 'notre_application:fonctionnalites' %}">Fonctionnalités</a>
+        <a href="{% url 'notre_application:suivi' %}">Suivi</a>
+      </span>
+    </div>
+  </footer>
 
   <div class="panneau-3d" id="panneau-3d" hidden>
     <div class="panneau-3d-tete">
@@ -49,7 +74,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="{% static 'javascript/tardigrade.js' %}?v=2d6"></script>
+  <script src="{% static 'javascript/tardigrade.js' %}?v=2d11"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

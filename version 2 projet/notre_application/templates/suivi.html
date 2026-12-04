@@ -1,53 +1,98 @@
 {% extends "base.html" %}
 {% block title %}Suivi : Tardigrade Biological Mapping{% endblock %}
+{% block classe_corps %}page-suivi{% endblock %}
 {% block content %}
-<div class="deux">
-  <section class="panel">
-    <h1>Ajouter une opération</h1>
-    <p class="muted">Notez ce que vous avez fait pour pouvoir le retrouver et le reproduire.</p>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.non_field_errors }}
-      {% for field in form %}
-        <div class="champ">
-          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-          {{ field }}
-          {{ field.errors }}
-        </div>
-      {% endfor %}
-      <p><button type="submit" class="btn">Ajouter au suivi</button></p>
-    </form>
-  </section>
-
-  <section>
-    <div class="entete-liste">
-      <h2>Journal des opérations</h2>
-      <a href="{% url 'notre_application:suivi_export' %}">Exporter en CSV</a>
+<div class="suivi-conteneur">
+  <header class="page-entete">
+    <div>
+      <span class="fonction-etiquette">Cahier de laboratoire</span>
+      <h1>Suivi &amp; traçabilité</h1>
+      <p class="muted">Consignez chaque étape d’importation, de prétraitement ou d’interprétation pour garantir la reproductibilité de vos analyses.</p>
     </div>
-    <p class="puces">
-      <a href="{% url 'notre_application:suivi' %}"{% if not type_filtre %} aria-current="true"{% endif %}>Toutes</a>
-      {% for valeur, libelle in types %}
-        <a href="?type={{ valeur }}"{% if type_filtre == valeur %} aria-current="true"{% endif %}>{{ libelle }}</a>
-      {% endfor %}
-    </p>
-    {% if operations %}
-      <ul class="journal">
-        {% for o in operations %}
-          <li>
-            <time datetime="{{ o.created_at|date:'c' }}">{{ o.created_at|date:"d/m/Y H:i" }}</time>
-            <div>
-              <span class="badge badge-{{ o.type }}">{{ o.get_type_display }}</span>
-              <strong>{{ o.description }}</strong>
-              {% if o.dataset %}<p class="muted">Jeu de données : {{ o.dataset.name }}</p>{% endif %}
-              {% if o.auteur %}<p class="muted">Par {{ o.auteur }}</p>{% endif %}
-              {% if o.details %}<p class="details">{{ o.details }}</p>{% endif %}
-            </div>
-          </li>
+    <a class="btn btn-secondaire" href="{% url 'notre_application:suivi_export' %}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>Exporter en CSV</span>
+    </a>
+  </header>
+
+  <div class="suivi-grille">
+    <section class="panel suivi-formulaire">
+      <div class="panel-tete">
+        <h2>Ajouter une opération</h2>
+        <p class="muted">Documentez vos paramètres, observations et jeux de données associés.</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          <div class="champ">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+          </div>
         {% endfor %}
-      </ul>
-    {% else %}
-      <p class="muted">Aucune opération enregistrée pour le moment.</p>
-    {% endif %}
-  </section>
+        <div class="champ-action">
+          <button type="submit" class="btn btn-plein">Ajouter au suivi</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="suivi-journal-zone">
+      <div class="entete-liste">
+        <div class="entete-liste-titre">
+          <h2>Journal des opérations</h2>
+          <span class="compteur-pill">{{ operations|length }} entrée{{ operations|length|pluralize }}</span>
+        </div>
+      </div>
+
+      <nav class="puces" aria-label="Filtrer par type d’opération">
+        <a href="{% url 'notre_application:suivi' %}"{% if not type_filtre %} aria-current="true"{% endif %}>Toutes</a>
+        {% for valeur, libelle in types %}
+          <a href="?type={{ valeur }}"{% if type_filtre == valeur %} aria-current="true"{% endif %}>{{ libelle }}</a>
+        {% endfor %}
+      </nav>
+
+      {% if operations %}
+        <ul class="journal">
+          {% for o in operations %}
+            <li class="journal-carte journal-{{ o.type }}">
+              <div class="journal-haut">
+                <span class="badge badge-{{ o.type }}">{{ o.get_type_display }}</span>
+                <time datetime="{{ o.created_at|date:'c' }}">{{ o.created_at|date:"d/m/Y · H:i" }}</time>
+              </div>
+              <strong class="journal-titre">{{ o.description }}</strong>
+              {% if o.dataset or o.auteur %}
+                <div class="journal-meta">
+                  {% if o.dataset %}
+                    <span class="meta-pill">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+                      </svg>
+                      {{ o.dataset.name }}
+                    </span>
+                  {% endif %}
+                  {% if o.auteur %}
+                    <span class="meta-pill">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                      </svg>
+                      {{ o.auteur }}
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+              {% if o.details %}<p class="details">{{ o.details }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="panel etat-vide">
+          <p class="muted">Aucune opération enregistrée pour ce filtre.</p>
+        </div>
+      {% endif %}
+    </section>
+  </div>
 </div>
 {% endblock %}
