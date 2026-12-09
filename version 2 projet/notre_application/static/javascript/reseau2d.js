@@ -39,7 +39,7 @@
   };
   function texteVue() {
     var v = vueCourante();
-    if (v === 'cmp') { return 'Comparaison des deux conditions : tous les métabolites mesurés, colorés selon leur log2FC.'; }
+    if (v === 'cmp') { return gettext('Comparaison des deux conditions : tous les métabolites mesurés, colorés selon leur log2FC.'); }
     var nom = document.getElementById(v === 'ref' ? 'lib-ref' : 'lib-cond');
     return (nom ? nom.textContent : '') + ' : seuls les métabolites significativement plus abondants dans cette condition sont colorés.';
   }
@@ -94,7 +94,7 @@
   function ouvrir() {
     if (typeof window.cytoscape !== 'function') {
       var info = document.getElementById('info-reseau');
-      if (info) { info.textContent = 'Cytoscape.js n’a pas pu être chargé (connexion Internet nécessaire).'; }
+      if (info) { info.textContent = gettext('Cytoscape.js n’a pas pu être chargé (connexion Internet nécessaire).'); }
       return;
     }
     scene.hidden = true; figure.hidden = true; barre.hidden = true;

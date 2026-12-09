@@ -1,27 +1,28 @@
 {% extends "base.html" %}
-{% block title %}Suivi : Tardigrade Biological Mapping{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Suivi : Tardigrade Biological Mapping" %}{% endblock %}
 {% block classe_corps %}page-suivi{% endblock %}
 {% block content %}
 <div class="suivi-conteneur">
   <header class="page-entete">
     <div>
-      <span class="fonction-etiquette">Cahier de laboratoire</span>
-      <h1>Suivi &amp; traçabilité</h1>
-      <p class="muted">Consignez chaque étape d’importation, de prétraitement ou d’interprétation pour garantir la reproductibilité de vos analyses.</p>
+      <span class="fonction-etiquette">{% trans "Cahier de laboratoire" %}</span>
+      <h1>{% trans "Suivi & traçabilité" %}</h1>
+      <p class="muted">{% trans "Consignez chaque étape d’importation, de prétraitement ou d’interprétation pour garantir la reproductibilité de vos analyses." %}</p>
     </div>
     <a class="btn btn-secondaire" href="{% url 'notre_application:suivi_export' %}">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
       </svg>
-      <span>Exporter en CSV</span>
+      <span>{% trans "Exporter en CSV" %}</span>
     </a>
   </header>
 
   <div class="suivi-grille">
     <section class="panel suivi-formulaire">
       <div class="panel-tete">
-        <h2>Ajouter une opération</h2>
-        <p class="muted">Documentez vos paramètres, observations et jeux de données associés.</p>
+        <h2>{% trans "Ajouter une opération" %}</h2>
+        <p class="muted">{% trans "Documentez vos paramètres, observations et jeux de données associés." %}</p>
       </div>
       <form method="post">
         {% csrf_token %}
@@ -34,7 +35,7 @@
           </div>
         {% endfor %}
         <div class="champ-action">
-          <button type="submit" class="btn btn-plein">Ajouter au suivi</button>
+          <button type="submit" class="btn btn-plein">{% trans "Ajouter au suivi" %}</button>
         </div>
       </form>
     </section>
@@ -42,13 +43,13 @@
     <section class="suivi-journal-zone">
       <div class="entete-liste">
         <div class="entete-liste-titre">
-          <h2>Journal des opérations</h2>
-          <span class="compteur-pill">{{ operations|length }} entrée{{ operations|length|pluralize }}</span>
+          <h2>{% trans "Journal des opérations" %}</h2>
+          <span class="compteur-pill">{% blocktrans count counter=operations|length %}{{ counter }} entrée{% plural %}{{ counter }} entrées{% endblocktrans %}</span>
         </div>
       </div>
 
-      <nav class="puces" aria-label="Filtrer par type d’opération">
-        <a href="{% url 'notre_application:suivi' %}"{% if not type_filtre %} aria-current="true"{% endif %}>Toutes</a>
+      <nav class="puces" aria-label="{% trans 'Filtrer par type d’opération' %}">
+        <a href="{% url 'notre_application:suivi' %}"{% if not type_filtre %} aria-current="true"{% endif %}>{% trans "Toutes" %}</a>
         {% for valeur, libelle in types %}
           <a href="?type={{ valeur }}"{% if type_filtre == valeur %} aria-current="true"{% endif %}>{{ libelle }}</a>
         {% endfor %}
@@ -89,7 +90,7 @@
         </ul>
       {% else %}
         <div class="panel etat-vide">
-          <p class="muted">Aucune opération enregistrée pour ce filtre.</p>
+          <p class="muted">{% trans "Aucune opération enregistrée pour ce filtre." %}</p>
         </div>
       {% endif %}
     </section>

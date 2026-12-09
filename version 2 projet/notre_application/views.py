@@ -3,6 +3,7 @@ import os
 from functools import wraps
 
 from django.contrib import messages
+from django.utils.translation import gettext as _
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -60,7 +61,7 @@ def fonctionnalites(request):
                 tracer("analyse", f"Comparaison des conditions : {ds.name}",
                        details=f"{len(mesures)} métabolites comparés, {signif} significatifs (p < 0,05 et |log2FC| > 1).",
                        dataset=ds, auteur=auteur)
-                messages.success(request, "Fichiers importés et analysés.")
+                messages.success(request, _("Fichiers importés et analysés."))
                 return _aller_au_jeu(ds)
 
     jeux = Dataset.objects.all()
@@ -78,7 +79,7 @@ def demo(request):
     try:
         ds = service_demo.create_demo_dataset()
     except Exception as exc:
-        messages.error(request, f"Impossible de créer la démonstration : {exc}")
+        messages.error(request, _("Impossible de créer la démonstration : %s") % exc)
         return redirect("notre_application:fonctionnalites")
     tracer("note", f"Jeu de démonstration créé : {ds.name}", details="Données simulées.", dataset=ds)
     return _aller_au_jeu(ds)
@@ -90,7 +91,7 @@ def supprimer(request, pk):
     nom = ds.name
     _supprimer_jeu(ds)
     tracer("note", f"Jeu de données supprimé : {nom}")
-    messages.success(request, f"« {nom} » a été supprimé.")
+    messages.success(request, _("« %s » a été supprimé.") % nom)
     return redirect("notre_application:fonctionnalites")
 
 
@@ -154,7 +155,7 @@ def suivi(request):
         form = OperationForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, "Opération ajoutée au suivi.")
+            messages.success(request, _("Opération ajoutée au suivi."))
             return redirect("notre_application:suivi")
     else:
         form = OperationForm()

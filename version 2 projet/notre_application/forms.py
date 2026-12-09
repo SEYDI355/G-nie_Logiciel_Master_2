@@ -1,19 +1,20 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from .csvlecture import verifier
 from .models import Dataset, Operation
 
 
 class DatasetForm(forms.ModelForm):
-    auteur = forms.CharField(label="Importé par", max_length=80, required=False)
+    auteur = forms.CharField(label=_("Importé par"), max_length=80, required=False)
 
     class Meta:
         model = Dataset
         fields = ["name", "description", "matrix_file", "metadata_file"]
         labels = {
-            "name": "Nom du jeu de données",
-            "matrix_file": "Matrice (CSV)",
-            "metadata_file": "Conditions des échantillons (CSV)",
+            "name": _("Nom du jeu de données"),
+            "matrix_file": _("Matrice (CSV)"),
+            "metadata_file": _("Conditions des échantillons (CSV)"),
         }
         widgets = {
             "description": forms.Textarea(attrs={"rows": 2}),
@@ -21,8 +22,8 @@ class DatasetForm(forms.ModelForm):
             "metadata_file": forms.ClearableFileInput(attrs={"accept": ".csv,text/csv"}),
         }
         help_texts = {
-            "matrix_file": "Une ligne par métabolite (colonne « metabolite », « kegg_id » facultative), une colonne par échantillon.",
-            "metadata_file": "Colonnes « sample » et « condition » (ex. actif / dormance), au moins 3 échantillons par condition.",
+            "matrix_file": _("Une ligne par métabolite (colonne « metabolite », « kegg_id » facultative), une colonne par échantillon."),
+            "metadata_file": _("Colonnes « sample » et « condition » (ex. actif / dormance), au moins 3 échantillons par condition."),
         }
 
     def __init__(self, *args, **kwargs):

@@ -146,6 +146,29 @@ h2 { font-size: 20px; margin: 0 0 8px; font-weight: 700; }
   color: var(--moss);
   opacity: 1;
 }
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+.lang-select {
+  appearance: none;
+  background: rgba(255, 255, 255, .75);
+  border: 1px solid rgba(18, 32, 27, .12);
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.lang-select:hover, .lang-select:focus-visible {
+  background: #ffffff;
+  border-color: var(--moss);
+  outline: none;
+}
 
 .contenu {
   flex: 1 0 auto;

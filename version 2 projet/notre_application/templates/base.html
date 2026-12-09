@@ -1,5 +1,7 @@
-{% load static %}<!doctype html>
-<html lang="fr">
+{% load static i18n %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,12 +24,12 @@
           <span>Biological Mapping</span>
         </span>
       </a>
-      <nav class="menu" aria-label="Navigation principale">
+      <nav class="menu" aria-label="{% trans 'Navigation principale' %}">
         <a href="{% url 'notre_application:accueil' %}"{% if request.resolver_match.url_name == 'accueil' or request.resolver_match.url_name == 'accueil_html' %} aria-current="page"{% endif %}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
           </svg>
-          <span>Accueil</span>
+          <span>{% trans "Accueil" %}</span>
         </a>
         <a href="{% url 'notre_application:suivi' %}"{% if request.resolver_match.url_name == 'suivi' %} aria-current="page"{% endif %}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -35,8 +37,17 @@
             <rect x="9" y="3" width="6" height="4" rx="1"/>
             <path d="M9 12h6M9 16h4"/>
           </svg>
-          <span>Suivi</span>
+          <span>{% trans "Suivi" %}</span>
         </a>
+        <form action="{% url 'set_language' %}" method="post" class="lang-switcher">
+          {% csrf_token %}
+          <input name="next" type="hidden" value="{{ request.get_full_path }}">
+          <select name="language" onchange="this.form.submit()" aria-label="{% trans 'Choisir la langue' %}" class="lang-select">
+            {% for lang_code, lang_name in LANGUAGES %}
+              <option value="{{ lang_code }}"{% if lang_code == LANGUAGE_CODE %} selected{% endif %}>{{ lang_name }}</option>
+            {% endfor %}
+          </select>
+        </form>
       </nav>
     </div>
   </header>
@@ -47,33 +58,34 @@
 
   <footer class="pied-page">
     <div class="pied-interieur">
-      <span><strong>Tardigrade Biological Mapping</strong> · Exploration métabolomique KEGG</span>
+      <span><strong>Tardigrade Biological Mapping</strong> · {% trans "Exploration métabolomique KEGG" %}</span>
       <span class="pied-liens">
-        <a href="{% url 'notre_application:accueil' %}">Accueil</a>
-        <a href="{% url 'notre_application:fonctionnalites' %}">Fonctionnalités</a>
-        <a href="{% url 'notre_application:suivi' %}">Suivi</a>
+        <a href="{% url 'notre_application:accueil' %}">{% trans "Accueil" %}</a>
+        <a href="{% url 'notre_application:fonctionnalites' %}">{% trans "Fonctionnalités" %}</a>
+        <a href="{% url 'notre_application:suivi' %}">{% trans "Suivi" %}</a>
       </span>
     </div>
   </footer>
 
   <div class="panneau-3d" id="panneau-3d" hidden>
     <div class="panneau-3d-tete">
-      <div class="niveaux" role="group" aria-label="Niveau de zoom">
-        <button type="button" data-niveau="0" aria-pressed="true">Organisme</button>
-        <button type="button" data-niveau="1" aria-pressed="false">Cellules</button>
-        <button type="button" data-niveau="2" aria-pressed="false">Voies métaboliques</button>
+      <div class="niveaux" role="group" aria-label="{% trans 'Niveau de zoom' %}">
+        <button type="button" data-niveau="0" aria-pressed="true">{% trans "Organisme" %}</button>
+        <button type="button" data-niveau="1" aria-pressed="false">{% trans "Cellules" %}</button>
+        <button type="button" data-niveau="2" aria-pressed="false">{% trans "Voies métaboliques" %}</button>
       </div>
-      <button type="button" class="btn btn-secondaire" id="quitter-3d">Quitter l’exploration</button>
+      <button type="button" class="btn btn-secondaire" id="quitter-3d">{% trans "Quitter l’exploration" %}</button>
     </div>
     <div class="panneau-3d-info" aria-live="polite">
       <h2 id="titre-niveau"></h2>
       <p id="texte-niveau"></p>
       <ul class="legende-voies" id="legende-voies" hidden></ul>
-      <p class="aide-3d">Faites glisser pour faire tourner la vue.</p>
+      <p class="aide-3d">{% trans "Faites glisser pour faire tourner la vue." %}</p>
     </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="{% url 'javascript-catalog' %}"></script>
   <script src="{% static 'javascript/tardigrade.js' %}?v=2d11"></script>
   {% block scripts %}{% endblock %}
 </body>

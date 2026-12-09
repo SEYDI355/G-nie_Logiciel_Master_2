@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}Fonctionnalités : Tardigrade Biological Mapping{% endblock %}
+{% load static i18n %}
+{% block title %}{% trans "Fonctionnalités : Tardigrade Biological Mapping" %}{% endblock %}
 {% block fond %}{% endblock %}
 {% block classe_corps %}page-labo{% endblock %}
 
@@ -9,88 +9,88 @@
      {% if dataset %}data-mesures="{% url 'notre_application:api_mesures' dataset.pk %}" data-volcano="{% url 'notre_application:api_volcano' dataset.pk %}" data-heatmap="{% url 'notre_application:api_heatmap' dataset.pk %}"{% endif %}>
 
   <!-- À GAUCHE : figures et conditions -->
-  <aside class="labo-gauche panel" aria-label="Analyses">
+  <aside class="labo-gauche panel" aria-label="{% trans 'Analyses' %}">
     <div class="labo-panneau-tete">
-      <span class="fonction-etiquette">Visualisation</span>
-      <h1>Réseau métabolique</h1>
-      <p class="muted">Métabolites KEGG de <em>Paramacrobiotus metropolitanus</em>.</p>
+      <span class="fonction-etiquette">{% trans "Visualisation" %}</span>
+      <h1>{% trans "Réseau métabolique" %}</h1>
+      <p class="muted">{% blocktrans %}Métabolites KEGG de <em>Paramacrobiotus metropolitanus</em>.{% endblocktrans %}</p>
     </div>
 
-    <div class="groupe-outils" role="group" aria-label="Figure affichée">
+    <div class="groupe-outils" role="group" aria-label="{% trans 'Figure affichée' %}">
       <button type="button" class="outil" data-outil="reseau" aria-pressed="true">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 22V12"/><path d="m21 7-9 5-9-5"/>
         </svg>
-        <span>Réseau 3D</span>
+        <span>{% trans "Réseau 3D" %}</span>
       </button>
       <button type="button" class="outil-2d" id="ouvrir-2d" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.5 7 6.5 15.8M13.5 7l4 8.8M7.5 18h9"/>
         </svg>
-        <span>Réseau 2D</span>
+        <span>{% trans "Réseau 2D" %}</span>
       </button>
       <button type="button" class="outil" data-outil="volcano" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/><circle cx="11" cy="10" r="1.4" fill="currentColor"/>
         </svg>
-        <span>Volcano plot</span>
+        <span>{% trans "Volcano plot" %}</span>
       </button>
       <button type="button" class="outil" data-outil="heatmap" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
         </svg>
-        <span>Heatmap</span>
+        <span>{% trans "Heatmap" %}</span>
       </button>
     </div>
 
     <fieldset class="groupe-conditions" id="groupe-conditions"{% if not dataset %} disabled{% endif %}>
-      <legend>Condition étudiée</legend>
-      <label class="ligne"><input type="radio" name="vue" value="ref"> <span id="lib-ref">Condition de référence</span></label>
-      <label class="ligne"><input type="radio" name="vue" value="cond"> <span id="lib-cond">Condition comparée</span></label>
-      <label class="ligne"><input type="radio" name="vue" value="cmp" checked> Comparaison des deux</label>
+      <legend>{% trans "Condition étudiée" %}</legend>
+      <label class="ligne"><input type="radio" name="vue" value="ref"> <span id="lib-ref">{% trans "Condition de référence" %}</span></label>
+      <label class="ligne"><input type="radio" name="vue" value="cond"> <span id="lib-cond">{% trans "Condition comparée" %}</span></label>
+      <label class="ligne"><input type="radio" name="vue" value="cmp" checked> {% trans "Comparaison des deux" %}</label>
      <!-- <label for="cond-comparee">Condition comparée</label> -->
       <select id="cond-comparee"></select>
-      <p class="aide-champ" id="aide-condition">Importez ou chargez un jeu de données pour comparer deux conditions.</p>
+      <p class="aide-champ" id="aide-condition">{% trans "Importez ou chargez un jeu de données pour comparer deux conditions." %}</p>
     </fieldset>
 
     <fieldset>
-      <legend>Affichage</legend>
-      <label for="filtre-voie">Voie métabolique</label>
-      <select id="filtre-voie"><option value="-1">Toutes les voies</option></select>
-      <label class="ligne"><input type="checkbox" id="opt-reactions"> Ajouter les réactions (enzymes)</label>
-      <label class="ligne"><input type="checkbox" id="opt-masquer"> Masquer ce qui n’est pas concerné</label>
-      <label class="ligne"><input type="checkbox" id="opt-rotation"> Rotation automatique</label>
-      <button type="button" class="btn btn-secondaire btn-petit btn-plein" id="recentrer">Recentrer la vue</button>
+      <legend>{% trans "Affichage" %}</legend>
+      <label for="filtre-voie">{% trans "Voie métabolique" %}</label>
+      <select id="filtre-voie"><option value="-1">{% trans "Toutes les voies" %}</option></select>
+      <label class="ligne"><input type="checkbox" id="opt-reactions"> {% trans "Ajouter les réactions (enzymes)" %}</label>
+      <label class="ligne"><input type="checkbox" id="opt-masquer"> {% trans "Masquer ce qui n’est pas concerné" %}</label>
+      <label class="ligne"><input type="checkbox" id="opt-rotation"> {% trans "Rotation automatique" %}</label>
+      <button type="button" class="btn btn-secondaire btn-petit btn-plein" id="recentrer">{% trans "Recentrer la vue" %}</button>
     </fieldset>
 
-    <div id="legende" class="legende-reseau" aria-label="Légende"></div>
+    <div id="legende" class="legende-reseau" aria-label="{% trans 'Légende' %}"></div>
   </aside>
 
   <!-- AU CENTRE : le réseau en 3D (ou la figure choisie) -->
-  <section class="labo-centre" aria-label="Visualisation">
+  <section class="labo-centre" aria-label="{% trans 'Visualisation' %}">
     <div class="barre-reseau">
       <div class="recherche-boite">
         <svg class="recherche-icone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
-        <label for="recherche" class="sr-only">Chercher un métabolite</label>
-        <input type="search" id="recherche" list="liste-metabolites" placeholder="Chercher un métabolite (nom ou C00031)" autocomplete="off">
+        <label for="recherche" class="sr-only">{% trans "Chercher un métabolite" %}</label>
+        <input type="search" id="recherche" list="liste-metabolites" placeholder="{% trans 'Chercher un métabolite (nom ou C00031)' %}" autocomplete="off">
       </div>
       <datalist id="liste-metabolites"></datalist>
       <span id="info-reseau" class="info-pill muted"></span>
     </div>
     <div class="scene" id="scene">
-      <canvas id="canvas-reseau" tabindex="0" aria-label="Réseau 3D des métabolites : glisser pour tourner, molette pour zoomer"></canvas>
+      <canvas id="canvas-reseau" tabindex="0" aria-label="{% trans 'Réseau 3D des métabolites : glisser pour tourner, molette pour zoomer' %}"></canvas>
       <div id="etiquettes" class="etiquettes" aria-hidden="true"></div>
-      <p id="message-scene" class="message-scene">Chargement du réseau…</p>
-      <p class="aide-scene">Glisser : tourner · Molette : zoom · Maj + glisser : déplacer · Clic : détails</p>
+      <p id="message-scene" class="message-scene">{% trans "Chargement du réseau…" %}</p>
+      <p class="aide-scene">{% trans "Glisser : tourner · Molette : zoom · Maj + glisser : déplacer · Clic : détails" %}</p>
     </div>
     <div class="vue-figure" id="vue-figure" hidden>
       <div class="vue-figure-tete">
         <h2 id="titre-figure"></h2>
-        <button type="button" class="btn btn-secondaire btn-petit" id="fermer-figure">Retour au réseau</button>
+        <button type="button" class="btn btn-secondaire btn-petit" id="fermer-figure">{% trans "Retour au réseau" %}</button>
       </div>
-      <div id="graphe-plotly" role="img" aria-label="Figure"></div>
+      <div id="graphe-plotly" role="img" aria-label="{% trans 'Figure' %}"></div>
     </div>
 
     {% if dataset %}
@@ -99,64 +99,64 @@
       data-kegg-url="{% url 'notre_application:api_reseau2d' %}"
       data-measurements-url="{% url 'notre_application:api_mesures_2d' dataset.pk %}">
       <div class="vue-figure-tete">
-        <h2>Réseau métabolique 2D</h2>
-        <button type="button" class="btn btn-secondaire btn-petit" id="fermer-2d">Retour au réseau 3D</button>
+        <h2>{% trans "Réseau métabolique 2D" %}</h2>
+        <button type="button" class="btn btn-secondaire btn-petit" id="fermer-2d">{% trans "Retour au réseau 3D" %}</button>
       </div>
       <p class="muted" id="info-vue-2d" style="margin: 0 0 10px;"></p>
 
       <div class="net-toolbar">
-        <label>Condition
+        <label>{% trans "Condition" %}
           <select id="netConditionSelect"></select>
         </label>
-        <label>Voie KEGG
+        <label>{% trans "Voie KEGG" %}
           <select id="netPathwaySelect"></select>
         </label>
-        <label>Mode du graphe
+        <label>{% trans "Mode du graphe" %}
           <select id="netGraphMode">
-            <option value="bipartite">Biparti (Métabolites + Réactions)</option>
-            <option value="monopartite">Monoparti (Métabolites seuls)</option>
+            <option value="bipartite">{% trans "Biparti (Métabolites + Réactions)" %}</option>
+            <option value="monopartite">{% trans "Monoparti (Métabolites seuls)" %}</option>
           </select>
         </label>
-        <label>Disposition
+        <label>{% trans "Disposition" %}
           <select id="netLayoutSelect">
-            <option value="preset">Coordonnées KEGG (par voie)</option>
-            <option value="cose">Force (CoSE)</option>
-            <option value="concentric">Concentrique (Centralité)</option>
-            <option value="breadthfirst">Hiérarchique</option>
+            <option value="preset">{% trans "Coordonnées KEGG (par voie)" %}</option>
+            <option value="cose">{% trans "Force (CoSE)" %}</option>
+            <option value="concentric">{% trans "Concentrique (Centralité)" %}</option>
+            <option value="breadthfirst">{% trans "Hiérarchique" %}</option>
           </select>
         </label>
-        <label>Couleur
+        <label>{% trans "Couleur" %}
           <select id="netColorMode">
-            <option value="log2fc">Log2 Fold Change (Bleu / Rouge)</option>
-            <option value="value">Abondance moyenne</option>
-            <option value="default">Mesuré vs Inféré (KEGG)</option>
-            <option value="betweenness">Centralité NetworkX (Hubs)</option>
+            <option value="log2fc">{% trans "Log2 Fold Change (Bleu / Rouge)" %}</option>
+            <option value="value">{% trans "Abondance moyenne" %}</option>
+            <option value="default">{% trans "Mesuré vs Inféré (KEGG)" %}</option>
+            <option value="betweenness">{% trans "Centralité NetworkX (Hubs)" %}</option>
           </select>
         </label>
-        <label>Taille
+        <label>{% trans "Taille" %}
           <select id="netSizeMode">
-            <option value="log2fc">Proportionnelle à |Log2FC|</option>
-            <option value="value">Proportionnelle à l'abondance</option>
-            <option value="degree">Proportionnelle au degré</option>
-            <option value="fixed">Fixe</option>
+            <option value="log2fc">{% trans "Proportionnelle à |Log2FC|" %}</option>
+            <option value="value">{% trans "Proportionnelle à l'abondance" %}</option>
+            <option value="degree">{% trans "Proportionnelle au degré" %}</option>
+            <option value="fixed">{% trans "Fixe" %}</option>
           </select>
         </label>
-        <label>Recherche
+        <label>{% trans "Recherche" %}
           <input type="text" id="netSearchInput" placeholder="C01083, Trehalose, R00...">
         </label>
         <label class="inline-check">
-          <input type="checkbox" id="netHideCurrency" checked> Masquer cofacteurs
+          <input type="checkbox" id="netHideCurrency" checked> {% trans "Masquer cofacteurs" %}
         </label>
         <label class="inline-check">
-          <input type="checkbox" id="netOnlyPmeo"> pmeo uniquement
+          <input type="checkbox" id="netOnlyPmeo"> {% trans "pmeo uniquement" %}
         </label>
         <div class="net-actions">
-          <button type="button" id="netFitBtn" class="btn btn-sm">Recentrer</button>
-          <button type="button" id="netExportBtn" class="btn btn-secondaire btn-sm">Export PNG</button>
+          <button type="button" id="netFitBtn" class="btn btn-sm">{% trans "Recentrer" %}</button>
+          <button type="button" id="netExportBtn" class="btn btn-secondaire btn-sm">{% trans "Export PNG" %}</button>
         </div>
       </div>
 
-      <p id="net-summary" class="muted" style="margin-bottom: 10px;">Ouvrez cet onglet pour charger le réseau métabolique KEGG.</p>
+      <p id="net-summary" class="muted" style="margin-bottom: 10px;">{% trans "Ouvrez cet onglet pour charger le réseau métabolique KEGG." %}</p>
 
       <div class="net-layout">
         <div>
@@ -164,8 +164,8 @@
           <div id="net-legend" class="legend"></div>
         </div>
         <aside class="net-inspector">
-          <h3>Inspecteur d'élément</h3>
-          <div id="net-details" class="muted">Cliquez sur un métabolite, une réaction ou une arête pour afficher ses mesures et annotations KEGG.</div>
+          <h3>{% trans "Inspecteur d'élément" %}</h3>
+          <div id="net-details" class="muted">{% trans "Cliquez sur un métabolite, une réaction ou une arête pour afficher ses mesures et annotations KEGG." %}</div>
         </aside>
       </div>
     </section>
@@ -173,33 +173,33 @@
   </section>
 
   <!-- À DROITE : la partie « données » -->
-  <aside class="labo-droite panel" aria-label="Données">
+  <aside class="labo-droite panel" aria-label="{% trans 'Données' %}">
     <div class="labo-panneau-tete">
-      <span class="fonction-etiquette">Jeux &amp; Inspecteur</span>
-      <h2>Données</h2>
+      <span class="fonction-etiquette">{% trans "Jeux & Inspecteur" %}</span>
+      <h2>{% trans "Données" %}</h2>
     </div>
     {% if datasets %}
       <form method="get" class="champ">
-        <label for="choix-jeu">Jeu de données</label>
+        <label for="choix-jeu">{% trans "Jeu de données" %}</label>
         <select id="choix-jeu" name="jeu" onchange="this.form.submit()">
           {% for d in datasets %}<option value="{{ d.pk }}"{% if dataset and d.pk == dataset.pk %} selected{% endif %}>{{ d.name }}</option>{% endfor %}
         </select>
-        <noscript><button type="submit" class="btn btn-petit">Afficher</button></noscript>
+        <noscript><button type="submit" class="btn btn-petit">{% trans "Afficher" %}</button></noscript>
       </form>
     {% endif %}
 
     {% if dataset %}
-      <dl class="resume" id="resume"><dt>Fichier</dt><dd>{{ dataset.n_lignes|default_if_none:"?" }} lignes, {{ dataset.n_colonnes|default_if_none:"?" }} colonnes</dd></dl>
-      <form method="post" action="{% url 'notre_application:supprimer' dataset.pk %}" onsubmit="return confirm('Supprimer ce jeu de données et ses fichiers ?');">
+      <dl class="resume" id="resume"><dt>{% trans "Fichier" %}</dt><dd>{% blocktrans with lignes=dataset.n_lignes|default_if_none:"?" colonnes=dataset.n_colonnes|default_if_none:"?" %}{{ lignes }} lignes, {{ colonnes }} colonnes{% endblocktrans %}</dd></dl>
+      <form method="post" action="{% url 'notre_application:supprimer' dataset.pk %}" onsubmit="return confirm('{% trans "Supprimer ce jeu de données et ses fichiers ?" %}');">
         {% csrf_token %}
-        <button type="submit" class="btn btn-secondaire btn-petit btn-danger-subtil btn-plein">Supprimer ce jeu</button>
+        <button type="submit" class="btn btn-secondaire btn-petit btn-danger-subtil btn-plein">{% trans "Supprimer ce jeu" %}</button>
       </form>
     {% else %}
-      <p class="muted">Aucun jeu de données. Importez deux fichiers CSV, ou chargez la démonstration, pour comparer deux conditions (par exemple actif et dormance).</p>
+      <p class="muted">{% trans "Aucun jeu de données. Importez deux fichiers CSV, ou chargez la démonstration, pour comparer deux conditions (par exemple actif et dormance)." %}</p>
     {% endif %}
 
     <details class="import"{% if import_ouvert or not dataset %} open{% endif %}>
-      <summary>Importer des fichiers CSV</summary>
+      <summary>{% trans "Importer des fichiers CSV" %}</summary>
       <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.non_field_errors }}
@@ -211,21 +211,21 @@
             {{ field.errors }}
           </div>
         {% endfor %}
-        <button type="submit" class="btn btn-petit btn-plein">Importer et analyser</button>
+        <button type="submit" class="btn btn-petit btn-plein">{% trans "Importer et analyser" %}</button>
       </form>
     </details>
     <form method="post" action="{% url 'notre_application:demo' %}" class="bloc-demo">
       {% csrf_token %}
-      <button type="submit" class="btn btn-secondaire btn-petit btn-plein">Charger la démonstration (données simulées)</button>
+      <button type="submit" class="btn btn-secondaire btn-petit btn-plein">{% trans "Charger la démonstration (données simulées)" %}</button>
     </form>
 
     <section class="detail" aria-live="polite">
-      <h2>Métabolite sélectionné</h2>
-      <div id="detail-contenu"><p class="muted">Cliquez sur un point du réseau.</p></div>
+      <h2>{% trans "Métabolite sélectionné" %}</h2>
+      <div id="detail-contenu"><p class="muted">{% trans "Cliquez sur un point du réseau." %}</p></div>
     </section>
 
     <section class="top-section">
-      <h2 id="titre-top">Les plus connectés</h2>
+      <h2 id="titre-top">{% trans "Les plus connectés" %}</h2>
       <ol id="top-liste" class="top-list"></ol>
     </section>
   </aside>

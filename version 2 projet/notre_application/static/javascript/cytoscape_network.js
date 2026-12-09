@@ -237,13 +237,13 @@
     var box = el("net-legend");
     if (colorMode === "value") {
       box.innerHTML =
-        "<span><strong>Abondance (" + nVal + " mesurés)</strong>" +
+        "<span><strong>" + gettext("Abondance") + " (" + nVal + " " + gettext("mesurés") + ")</strong>" +
         '<div class="net-grad-bar" style="background:linear-gradient(to right,#fef08a,#f97316,#991b1b);"></div>' +
         '<div class="net-grad-labels"><span>' + minVal.toFixed(0) + "</span><span>" + maxVal.toFixed(0) + "</span></div></span>" +
         '<span><i class="swatch" style="background:#e2e8f0;border:1px solid #64748b;"></i>Inféré KEGG (non mesuré)</span>';
     } else if (colorMode === "log2fc") {
       box.innerHTML =
-        "<span><strong>Log2 Fold Change (" + nFc + " mesurés)</strong>" +
+        "<span><strong>Log2 Fold Change (" + nFc + gettext(" mesurés)</strong>") +
         '<div class="net-grad-bar" style="background:linear-gradient(to right,#2563eb,#f8fafc,#dc2626);"></div>' +
         '<div class="net-grad-labels"><span>-' + maxAbsFc.toFixed(1) + "</span><span>0</span><span>+" + maxAbsFc.toFixed(1) + "</span></div></span>" +
         '<span><i class="swatch" style="background:#e2e8f0;border:1px solid #64748b;"></i>Non mesuré</span>' +
@@ -265,14 +265,14 @@
   function updateSummaryText(nMet, nRxn, nEdges) {
     var summary = (datasetPayload && datasetPayload.summary) || {};
     var parts = [
-      "Sous-graphe affiché : " + nMet + " métabolites, " + nRxn + " réactions, " + nEdges + " arêtes"
+      gettext("Sous-graphe affiché : ") + nMet + gettext(" métabolites, ") + nRxn + gettext(" réactions, ") + nEdges + gettext(" arêtes")
     ];
     if (summary.total_rows !== undefined) {
       parts.push(
-        "Jeu de données (" + (summary.selected_condition || "—") +
+        gettext("Jeu de données (") + (summary.selected_condition || "—") +
         " vs " + (summary.control_condition || "—") + ") : " +
-        summary.mapped_count + "/" + summary.total_rows + " mappés KEGG, " +
-        summary.in_graph_count + " présents dans le réseau pmeo, " +
+        summary.mapped_count + "/" + summary.total_rows + gettext(" mappés KEGG, ") +
+        summary.in_graph_count + gettext(" présents dans le réseau pmeo, ") +
         summary.significant_count + " significatifs"
       );
     }
@@ -384,7 +384,7 @@
         var badgeColor = m ? "#3e7b45" : "#64748b";
         var html =
           '<span class="net-badge" style="background:' + badgeColor + ';">Métabolite (' +
-          escapeHtml(m ? "mesuré : " + m.significance : "inféré KEGG") + ")</span>" +
+          escapeHtml(m ? gettext("mesuré : ") + m.significance : gettext("inféré KEGG")) + ")</span>" +
           '<div class="net-kv"><strong>ID KEGG</strong><a href="https://www.kegg.jp/entry/' +
           encodeURIComponent(d.id) + '" target="_blank" rel="noopener">' + escapeHtml(d.id) + " ↗</a></div>" +
           '<div class="net-kv"><strong>Nom</strong>' + escapeHtml((m && m.metabolite_name) || d.full_name || d.id) + "</div>";
@@ -392,7 +392,7 @@
         if (m) {
           html +=
             '<div class="net-kv"><strong>Mesures (' + escapeHtml(m.condition) + " vs " + escapeHtml(m.control_condition) + ")</strong>" +
-            "Abondance : <b>" + fmtNum(m.value, 1) + "</b> (ctrl : " + fmtNum(m.control_value, 1) + ")<br>" +
+            gettext("Abondance") + " : <b>" + fmtNum(m.value, 1) + "</b> (" + gettext("ctrl") + " : " + fmtNum(m.control_value, 1) + ")<br>" +
             "Log2FC : <b>" + fmtNum(m.log2fc, 3) + "</b><br>" +
             "p-value : " + fmtSci(m.pvalue) + " · BH : " + fmtSci(m.padj_bh) + "<br>" +
             "Mapping : " + escapeHtml(m.mapping_status) + (m.pathway_label ? " (" + escapeHtml(m.pathway_label) + ")" : "") +
@@ -411,7 +411,7 @@
           '<div class="net-kv"><strong>ID KEGG</strong><a href="https://www.kegg.jp/entry/' +
           encodeURIComponent(d.id) + '" target="_blank" rel="noopener">' + escapeHtml(d.id) + " ↗</a></div>" +
           '<div class="net-kv"><strong>Gènes pmeo (' + escapeHtml(d.gene_count || 0) + ")</strong>" +
-          escapeHtml((d.genes_pmeo || []).join(", ") || "Aucun détecté") + "</div>" +
+          escapeHtml((d.genes_pmeo || []).join(", ") || gettext("Aucun détecté")) + "</div>" +
           '<div class="net-kv"><strong>KO / EC</strong>KO : ' + escapeHtml((d.ko_ids || []).join(", ") || "—") +
           "<br>EC : " + escapeHtml((d.ec_ids || []).join(", ") || "—") + "</div>" +
           '<div class="net-kv"><strong>Réversible</strong>' + (d.reversible ? "Oui" : "Non") + "</div>" +
@@ -447,7 +447,7 @@
     });
     var allOpt = document.createElement("option");
     allOpt.value = "ALL";
-    allOpt.textContent = "Tout le réseau (lourd)";
+    allOpt.textContent = gettext("Tout le réseau (lourd)");
     pwSel.appendChild(allOpt);
     if ((rawKegg.pathways || []).some(function (p) { return p.id === "pmeo00500"; })) {
       pwSel.value = "pmeo00500";
@@ -535,7 +535,7 @@
   function initNetwork() {
     if (initialized || loading) return;
     loading = true;
-    el("net-summary").textContent = "Chargement du réseau métabolique KEGG et des mesures...";
+    el("net-summary").textContent = gettext("Chargement du réseau métabolique KEGG et des mesures...");
 
     Promise.all([
       fetch(keggUrl).then(function (r) {
@@ -559,7 +559,7 @@
       })
       .catch(function (err) {
         loading = false;
-        el("net-summary").textContent = "Impossible de charger le réseau : " + err.message;
+        el("net-summary").textContent = gettext("Impossible de charger le réseau : ") + err.message;
       });
   }
 

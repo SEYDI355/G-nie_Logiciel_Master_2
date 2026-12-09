@@ -1,5 +1,6 @@
 """Données des figures (volcano plot, heatmap) à partir des mesures calculées."""
 import numpy as np
+from django.utils.translation import gettext as _
 from scipy.cluster.hierarchy import leaves_list, linkage
 
 from .metabolomics import SEUIL_LFC, SEUIL_P, read_dataset_tables
@@ -36,8 +37,8 @@ def heatmap(dataset, condition, n=40, ids=None):
     mesures.sort(key=lambda m: (m.significance == "ns", -abs(m.log2fc)))
     noms = [m.metabolite_name for m in mesures if m.metabolite_name in valeurs.index][:n]
     if len(noms) < 2:
-        raise ValueError("Moins de 2 métabolites de cette voie sont mesurés dans ce jeu de données : heatmap impossible."
-                         if ids is not None else "Pas assez de métabolites mesurés pour tracer une heatmap.")
+        raise ValueError(_("Moins de 2 métabolites de cette voie sont mesurés dans ce jeu de données : heatmap impossible.")
+                         if ids is not None else _("Pas assez de métabolites mesurés pour tracer une heatmap."))
     reference = mesures[0].control_condition
     echantillons = list(conditions[reference]) + list(conditions[condition])
     sous = valeurs.loc[noms, echantillons]

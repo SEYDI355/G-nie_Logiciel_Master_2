@@ -181,16 +181,16 @@
   });
 
   var VOIES = [
-    { nom: 'Glycolyse', couleur: 0xe0a83a,
+    { nom: gettext('Glycolyse'), couleur: 0xe0a83a,
       noeuds: ['Glucose', 'G6P', 'F6P', 'F1,6BP', 'G3P', '3PG', 'PEP', 'Pyruvate'],
       reactions: [['Glucose', 'G6P'], ['G6P', 'F6P'], ['F6P', 'F1,6BP'], ['F1,6BP', 'G3P'], ['G3P', '3PG'], ['3PG', 'PEP'], ['PEP', 'Pyruvate']] },
-    { nom: 'Voie des pentoses phosphates', couleur: 0x5aa3d0,
+    { nom: gettext('Voie des pentoses phosphates'), couleur: 0x5aa3d0,
       noeuds: ['6-PG', 'Ru5P', 'R5P'],
       reactions: [['G6P', '6-PG'], ['6-PG', 'Ru5P'], ['Ru5P', 'R5P']] },
-    { nom: 'Synthèse du tréhalose', couleur: 0xec6f8f,
+    { nom: gettext('Synthèse du tréhalose'), couleur: 0xec6f8f,
       noeuds: ['G1P', 'UDP-glucose', 'Tre6P', 'Trehalose'],
       reactions: [['G6P', 'G1P'], ['G1P', 'UDP-glucose'], ['UDP-glucose', 'Tre6P'], ['G6P', 'Tre6P'], ['Tre6P', 'Trehalose']] },
-    { nom: 'Cycle de Krebs', couleur: 0x8fd16a,
+    { nom: gettext('Cycle de Krebs'), couleur: 0x8fd16a,
       noeuds: ['Acetyl-CoA', 'Citrate', 'α-KG', 'Succinate', 'Fumarate', 'Malate', 'OAA'],
       reactions: [['Pyruvate', 'Acetyl-CoA'], ['Acetyl-CoA', 'Citrate'], ['Citrate', 'α-KG'], ['α-KG', 'Succinate'], ['Succinate', 'Fumarate'], ['Fumarate', 'Malate'], ['Malate', 'OAA'], ['OAA', 'Citrate']] },
     { nom: 'Stress oxydatif', couleur: 0xb79af0,
@@ -410,9 +410,9 @@
   var quitter = document.getElementById('quitter-3d');
 
   var TEXTES = [
-    ['Organisme', 'Un tardigrade entier, avec son enveloppe translucide. On devine déjà les cellules à l’intérieur.'],
-    ['Cellules', 'À l’intérieur du corps : les cellules, avec leur noyau. Chacune abrite un petit réseau de réactions métaboliques.'],
-    ['Voies métaboliques', 'Zoom dans une cellule. Chaque point est un métabolite, chaque flèche une réaction, et les particules en mouvement figurent le flux. Schéma illustratif, pas une mesure.']
+    [gettext('Organisme'), gettext('Un tardigrade entier, avec son enveloppe translucide. On devine déjà les cellules à l’intérieur.')],
+    [gettext('Cellules'), gettext('À l’intérieur du corps : les cellules, avec leur noyau. Chacune abrite un petit réseau de réactions métaboliques.')],
+    [gettext('Voies métaboliques'), gettext('Zoom dans une cellule. Chaque point est un métabolite, chaque flèche une réaction, et les particules en mouvement figurent le flux. Schéma illustratif, pas une mesure.')]
   ];
 
   legende.replaceChildren();

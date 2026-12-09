@@ -1,0 +1,630 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 16:40+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: notre_application/forms.py:9
+msgid "Importé par"
+msgstr "Imported by"
+
+#: notre_application/forms.py:15
+#, fuzzy
+#| msgid "Jeu de données"
+msgid "Nom du jeu de données"
+msgstr "Dataset"
+
+#: notre_application/forms.py:16
+#, fuzzy
+#| msgid "Force (CoSE)"
+msgid "Matrice (CSV)"
+msgstr "Force (CoSE)"
+
+#: notre_application/forms.py:17
+msgid "Conditions des échantillons (CSV)"
+msgstr "Sample conditions (CSV)"
+
+#: notre_application/forms.py:25
+msgid ""
+"Une ligne par métabolite (colonne « metabolite », « kegg_id » facultative), "
+"une colonne par échantillon."
+msgstr "One row per metabolite (\"metabolite\" column, optional \"kegg_id\"), one column per sample."
+
+#: notre_application/forms.py:26
+msgid ""
+"Colonnes « sample » et « condition » (ex. actif / dormance), au moins 3 "
+"échantillons par condition."
+msgstr "Columns \"sample\" and \"condition\" (e.g. active / dormancy), at least 3 samples per condition."
+
+#: notre_application/models.py:59
+msgid "Importation"
+msgstr "Import"
+
+#: notre_application/models.py:60
+msgid "Prétraitement"
+msgstr "Preprocessing"
+
+#: notre_application/models.py:61
+#, fuzzy
+#| msgid "Analyses"
+msgid "Analyse"
+msgstr "Analyses"
+
+#: notre_application/models.py:62
+#: notre_application/templates/fonctionnalites.html:14
+#: notre_application/templates/fonctionnalites.html:70
+msgid "Visualisation"
+msgstr "Visualization"
+
+#: notre_application/models.py:63
+msgid "Note"
+msgstr ""
+
+#: notre_application/models.py:66
+msgid "Type"
+msgstr "Type"
+
+#: notre_application/models.py:67
+#, fuzzy
+#| msgid "Disposition"
+msgid "Description"
+msgstr "Layout"
+
+#: notre_application/models.py:68
+msgid "Détails (paramètres, remarques)"
+msgstr "Details (parameters, remarks)"
+
+#: notre_application/models.py:69
+msgid "Réalisée par"
+msgstr "Performed by"
+
+#: notre_application/models.py:71
+#: notre_application/templates/fonctionnalites.html:183
+msgid "Jeu de données"
+msgstr "Dataset"
+
+#: notre_application/services/figures.py:40
+msgid ""
+"Moins de 2 métabolites de cette voie sont mesurés dans ce jeu de données : "
+"heatmap impossible."
+msgstr "Fewer than 2 metabolites from this pathway are measured in this dataset: heatmap impossible."
+
+#: notre_application/services/figures.py:41
+msgid "Pas assez de métabolites mesurés pour tracer une heatmap."
+msgstr "Not enough measured metabolites to plot a heatmap."
+
+#: notre_application/templates/accueil.html:3
+msgid "Accueil : Tardigrade Biological Mapping"
+msgstr "Home : Tardigrade Biological Mapping"
+
+#: notre_application/templates/accueil.html:9
+msgid "La métabolomique du <span>tardigrade</span>"
+msgstr "<span>Tardigrade</span> Metabolomics"
+
+#: notre_application/templates/accueil.html:10
+msgid ""
+"Suivez vos analyses de métabolomique, comparez deux conditions biologiques "
+"et explorez les voies métaboliques interactives en 2D et en 3D."
+msgstr ""
+"Track your metabolomics analyses, compare two biological conditions, and "
+"explore interactive metabolic pathways in 2D and 3D."
+
+#: notre_application/templates/accueil.html:16
+msgid "Explorer le tardigrade en 3D"
+msgstr "Explore the tardigrade in 3D"
+
+#: notre_application/templates/accueil.html:19
+msgid "Voir les fonctionnalités"
+msgstr "View features"
+
+#: notre_application/templates/accueil.html:33
+msgid "Fonctionnalités du logiciel"
+msgstr "Software features"
+
+#: notre_application/templates/accueil.html:36
+#: notre_application/templates/base.html:64
+msgid "Fonctionnalités"
+msgstr "Features"
+
+#: notre_application/templates/accueil.html:37
+msgid "Tout pour analyser et explorer vos données métabolomiques"
+msgstr "Everything you need to analyze and explore your metabolomics data"
+
+#: notre_application/templates/accueil.html:38
+msgid ""
+"De l’import de vos tableaux CSV jusqu’à l’exploration interactive du "
+"métabolisme du tardigrade."
+msgstr ""
+"From importing your CSV tables to interactive exploration of tardigrade "
+"metabolism."
+
+#: notre_application/templates/accueil.html:49
+msgid "Statistiques"
+msgstr "Statistics"
+
+#: notre_application/templates/accueil.html:51
+msgid "Volcano plot et heatmap"
+msgstr "Volcano plot and heatmap"
+
+#: notre_application/templates/accueil.html:52
+msgid ""
+"Identifiez en un coup d’œil les métabolites clés entre deux conditions, avec "
+"correction statistique FDR (Benjamini-Hochberg) et clustering hiérarchique."
+msgstr ""
+"Identify key metabolites between two conditions at a glance, with FDR "
+"statistical correction (Benjamini-Hochberg) and hierarchical clustering."
+
+#: notre_application/templates/accueil.html:62
+msgid "Graphes KEGG"
+msgstr "KEGG Graphs"
+
+#: notre_application/templates/accueil.html:64
+msgid "Réseau métabolique 2D et 3D"
+msgstr "2D and 3D metabolic network"
+
+#: notre_application/templates/accueil.html:65
+msgid ""
+"Projetez vos mesures directement sur le réseau KEGG du tardigrade, isolez "
+"les nœuds centraux, filtrez les cofacteurs et exportez vos graphes."
+msgstr ""
+"Project your measurements directly onto the tardigrade KEGG network, isolate "
+"central nodes, filter cofactors, and export your graphs."
+
+#: notre_application/templates/accueil.html:75
+msgid "Traçabilité"
+msgstr "Traceability"
+
+#: notre_application/templates/accueil.html:77
+msgid "Voies métaboliques et suivi"
+msgstr "Metabolic pathways and tracking"
+
+#: notre_application/templates/accueil.html:78
+msgid ""
+"Ciblez chaque voie biologique sur l’ensemble de vos figures et conservez un "
+"journal complet de vos opérations, filtrable et exportable en CSV."
+msgstr ""
+"Target each biological pathway across all your figures and keep a complete "
+"log of your operations, filterable and exportable to CSV."
+
+#: notre_application/templates/base.html:27
+msgid "Navigation principale"
+msgstr "Main navigation"
+
+#: notre_application/templates/base.html:32
+#: notre_application/templates/base.html:63
+msgid "Accueil"
+msgstr "Home"
+
+#: notre_application/templates/base.html:40
+#: notre_application/templates/base.html:65
+msgid "Suivi"
+msgstr "Tracking"
+
+#: notre_application/templates/base.html:45
+msgid "Choisir la langue"
+msgstr "Choose language"
+
+#: notre_application/templates/base.html:61
+msgid "Exploration métabolomique KEGG"
+msgstr "KEGG metabolomics exploration"
+
+#: notre_application/templates/base.html:72
+msgid "Niveau de zoom"
+msgstr "Zoom level"
+
+#: notre_application/templates/base.html:73
+msgid "Organisme"
+msgstr "Organism"
+
+#: notre_application/templates/base.html:74
+msgid "Cellules"
+msgstr "Cells"
+
+#: notre_application/templates/base.html:75
+msgid "Voies métaboliques"
+msgstr "Metabolic pathways"
+
+#: notre_application/templates/base.html:77
+msgid "Quitter l’exploration"
+msgstr "Exit exploration"
+
+#: notre_application/templates/base.html:83
+msgid "Faites glisser pour faire tourner la vue."
+msgstr "Drag to rotate the view."
+
+#: notre_application/templates/fonctionnalites.html:3
+msgid "Fonctionnalités : Tardigrade Biological Mapping"
+msgstr "Features : Tardigrade Biological Mapping"
+
+#: notre_application/templates/fonctionnalites.html:12
+msgid "Analyses"
+msgstr "Analyses"
+
+#: notre_application/templates/fonctionnalites.html:15
+msgid "Réseau métabolique"
+msgstr "Metabolic network"
+
+#: notre_application/templates/fonctionnalites.html:16
+msgid "Métabolites KEGG de <em>Paramacrobiotus metropolitanus</em>."
+msgstr "KEGG metabolites of <em>Paramacrobiotus metropolitanus</em>."
+
+#: notre_application/templates/fonctionnalites.html:19
+msgid "Figure affichée"
+msgstr "Displayed figure"
+
+#: notre_application/templates/fonctionnalites.html:24
+msgid "Réseau 3D"
+msgstr "3D Network"
+
+#: notre_application/templates/fonctionnalites.html:30
+msgid "Réseau 2D"
+msgstr "2D Network"
+
+#: notre_application/templates/fonctionnalites.html:36
+msgid "Volcano plot"
+msgstr "Volcano plot"
+
+#: notre_application/templates/fonctionnalites.html:42
+msgid "Heatmap"
+msgstr "Heatmap"
+
+#: notre_application/templates/fonctionnalites.html:47
+msgid "Condition étudiée"
+msgstr "Studied condition"
+
+#: notre_application/templates/fonctionnalites.html:48
+msgid "Condition de référence"
+msgstr "Reference condition"
+
+#: notre_application/templates/fonctionnalites.html:49
+msgid "Condition comparée"
+msgstr "Compared condition"
+
+#: notre_application/templates/fonctionnalites.html:50
+msgid "Comparaison des deux"
+msgstr "Comparison of both"
+
+#: notre_application/templates/fonctionnalites.html:53
+msgid "Importez ou chargez un jeu de données pour comparer deux conditions."
+msgstr "Import or load a dataset to compare two conditions."
+
+#: notre_application/templates/fonctionnalites.html:57
+msgid "Affichage"
+msgstr "Display"
+
+#: notre_application/templates/fonctionnalites.html:58
+msgid "Voie métabolique"
+msgstr "Metabolic pathway"
+
+#: notre_application/templates/fonctionnalites.html:59
+msgid "Toutes les voies"
+msgstr "All pathways"
+
+#: notre_application/templates/fonctionnalites.html:60
+msgid "Ajouter les réactions (enzymes)"
+msgstr "Add reactions (enzymes)"
+
+#: notre_application/templates/fonctionnalites.html:61
+msgid "Masquer ce qui n’est pas concerné"
+msgstr "Hide unrelated items"
+
+#: notre_application/templates/fonctionnalites.html:62
+msgid "Rotation automatique"
+msgstr "Auto-rotate"
+
+#: notre_application/templates/fonctionnalites.html:63
+msgid "Recentrer la vue"
+msgstr "Recenter view"
+
+#: notre_application/templates/fonctionnalites.html:66
+msgid "Légende"
+msgstr "Legend"
+
+#: notre_application/templates/fonctionnalites.html:76
+msgid "Chercher un métabolite"
+msgstr "Search for a metabolite"
+
+#: notre_application/templates/fonctionnalites.html:77
+msgid "Chercher un métabolite (nom ou C00031)"
+msgstr "Search for a metabolite (name or C00031)"
+
+#: notre_application/templates/fonctionnalites.html:83
+msgid "Réseau 3D des métabolites : glisser pour tourner, molette pour zoomer"
+msgstr "3D metabolite network: drag to rotate, scroll to zoom"
+
+#: notre_application/templates/fonctionnalites.html:85
+msgid "Chargement du réseau…"
+msgstr "Loading network…"
+
+#: notre_application/templates/fonctionnalites.html:86
+msgid ""
+"Glisser : tourner · Molette : zoom · Maj + glisser : déplacer · Clic : "
+"détails"
+msgstr "Drag: rotate · Scroll: zoom · Shift + drag: pan · Click: details"
+
+#: notre_application/templates/fonctionnalites.html:91
+msgid "Retour au réseau"
+msgstr "Back to network"
+
+#: notre_application/templates/fonctionnalites.html:93
+msgid "Figure"
+msgstr "Figure"
+
+#: notre_application/templates/fonctionnalites.html:102
+msgid "Réseau métabolique 2D"
+msgstr "2D metabolic network"
+
+#: notre_application/templates/fonctionnalites.html:103
+msgid "Retour au réseau 3D"
+msgstr "Back to 3D network"
+
+#: notre_application/templates/fonctionnalites.html:108
+msgid "Condition"
+msgstr "Condition"
+
+#: notre_application/templates/fonctionnalites.html:111
+msgid "Voie KEGG"
+msgstr "KEGG Pathway"
+
+#: notre_application/templates/fonctionnalites.html:114
+msgid "Mode du graphe"
+msgstr "Graph mode"
+
+#: notre_application/templates/fonctionnalites.html:116
+msgid "Biparti (Métabolites + Réactions)"
+msgstr "Bipartite (Metabolites + Reactions)"
+
+#: notre_application/templates/fonctionnalites.html:117
+msgid "Monoparti (Métabolites seuls)"
+msgstr "Monopartite (Metabolites only)"
+
+#: notre_application/templates/fonctionnalites.html:120
+msgid "Disposition"
+msgstr "Layout"
+
+#: notre_application/templates/fonctionnalites.html:122
+msgid "Coordonnées KEGG (par voie)"
+msgstr "KEGG coordinates (by pathway)"
+
+#: notre_application/templates/fonctionnalites.html:123
+msgid "Force (CoSE)"
+msgstr "Force (CoSE)"
+
+#: notre_application/templates/fonctionnalites.html:124
+msgid "Concentrique (Centralité)"
+msgstr "Concentric (Centrality)"
+
+#: notre_application/templates/fonctionnalites.html:125
+msgid "Hiérarchique"
+msgstr "Hierarchical"
+
+#: notre_application/templates/fonctionnalites.html:128
+msgid "Couleur"
+msgstr "Color"
+
+#: notre_application/templates/fonctionnalites.html:130
+msgid "Log2 Fold Change (Bleu / Rouge)"
+msgstr "Log2 Fold Change (Blue / Red)"
+
+#: notre_application/templates/fonctionnalites.html:131
+msgid "Abondance moyenne"
+msgstr "Mean abundance"
+
+#: notre_application/templates/fonctionnalites.html:132
+msgid "Mesuré vs Inféré (KEGG)"
+msgstr "Measured vs Inferred (KEGG)"
+
+#: notre_application/templates/fonctionnalites.html:133
+msgid "Centralité NetworkX (Hubs)"
+msgstr "NetworkX Centrality (Hubs)"
+
+#: notre_application/templates/fonctionnalites.html:136
+msgid "Taille"
+msgstr "Size"
+
+#: notre_application/templates/fonctionnalites.html:138
+msgid "Proportionnelle à |Log2FC|"
+msgstr "Proportional to |Log2FC|"
+
+#: notre_application/templates/fonctionnalites.html:139
+msgid "Proportionnelle à l'abondance"
+msgstr "Proportional to abundance"
+
+#: notre_application/templates/fonctionnalites.html:140
+msgid "Proportionnelle au degré"
+msgstr "Proportional to degree"
+
+#: notre_application/templates/fonctionnalites.html:141
+msgid "Fixe"
+msgstr "Fixed"
+
+#: notre_application/templates/fonctionnalites.html:144
+msgid "Recherche"
+msgstr "Search"
+
+#: notre_application/templates/fonctionnalites.html:148
+msgid "Masquer cofacteurs"
+msgstr "Hide cofactors"
+
+#: notre_application/templates/fonctionnalites.html:151
+msgid "pmeo uniquement"
+msgstr "pmeo only"
+
+#: notre_application/templates/fonctionnalites.html:154
+msgid "Recentrer"
+msgstr "Recenter"
+
+#: notre_application/templates/fonctionnalites.html:155
+msgid "Export PNG"
+msgstr "Export PNG"
+
+#: notre_application/templates/fonctionnalites.html:159
+msgid "Ouvrez cet onglet pour charger le réseau métabolique KEGG."
+msgstr "Open this tab to load the KEGG metabolic network."
+
+#: notre_application/templates/fonctionnalites.html:167
+msgid "Inspecteur d'élément"
+msgstr "Element inspector"
+
+#: notre_application/templates/fonctionnalites.html:168
+msgid ""
+"Cliquez sur un métabolite, une réaction ou une arête pour afficher ses "
+"mesures et annotations KEGG."
+msgstr ""
+"Click on a metabolite, reaction, or edge to view its measurements and KEGG "
+"annotations."
+
+#: notre_application/templates/fonctionnalites.html:176
+#: notre_application/templates/fonctionnalites.html:179
+msgid "Données"
+msgstr "Data"
+
+#: notre_application/templates/fonctionnalites.html:178
+msgid "Jeux & Inspecteur"
+msgstr "Datasets & Inspector"
+
+#: notre_application/templates/fonctionnalites.html:187
+msgid "Afficher"
+msgstr "Show"
+
+#: notre_application/templates/fonctionnalites.html:192
+msgid "Fichier"
+msgstr "File"
+
+#: notre_application/templates/fonctionnalites.html:192
+#, python-format
+msgid "%(lignes)s lignes, %(colonnes)s colonnes"
+msgstr "%(lignes)s rows, %(colonnes)s columns"
+
+#: notre_application/templates/fonctionnalites.html:193
+msgid "Supprimer ce jeu de données et ses fichiers ?"
+msgstr "Delete this dataset and its files?"
+
+#: notre_application/templates/fonctionnalites.html:195
+msgid "Supprimer ce jeu"
+msgstr "Delete this dataset"
+
+#: notre_application/templates/fonctionnalites.html:198
+msgid ""
+"Aucun jeu de données. Importez deux fichiers CSV, ou chargez la "
+"démonstration, pour comparer deux conditions (par exemple actif et dormance)."
+msgstr ""
+"No dataset. Import two CSV files, or load the demo, to compare two "
+"conditions (e.g., active and dormancy)."
+
+#: notre_application/templates/fonctionnalites.html:202
+msgid "Importer des fichiers CSV"
+msgstr "Import CSV files"
+
+#: notre_application/templates/fonctionnalites.html:214
+msgid "Importer et analyser"
+msgstr "Import and analyze"
+
+#: notre_application/templates/fonctionnalites.html:219
+msgid "Charger la démonstration (données simulées)"
+msgstr "Load demo (simulated data)"
+
+#: notre_application/templates/fonctionnalites.html:223
+msgid "Métabolite sélectionné"
+msgstr "Selected metabolite"
+
+#: notre_application/templates/fonctionnalites.html:224
+msgid "Cliquez sur un point du réseau."
+msgstr "Click on a point in the network."
+
+#: notre_application/templates/fonctionnalites.html:228
+msgid "Les plus connectés"
+msgstr "Most connected"
+
+#: notre_application/templates/suivi.html:3
+msgid "Suivi : Tardigrade Biological Mapping"
+msgstr "Tracking : Tardigrade Biological Mapping"
+
+#: notre_application/templates/suivi.html:9
+msgid "Cahier de laboratoire"
+msgstr "Lab notebook"
+
+#: notre_application/templates/suivi.html:10
+msgid "Suivi & traçabilité"
+msgstr "Tracking & traceability"
+
+#: notre_application/templates/suivi.html:11
+msgid ""
+"Consignez chaque étape d’importation, de prétraitement ou d’interprétation "
+"pour garantir la reproductibilité de vos analyses."
+msgstr ""
+"Record every import, preprocessing, or interpretation step to ensure the "
+"reproducibility of your analyses."
+
+#: notre_application/templates/suivi.html:17
+msgid "Exporter en CSV"
+msgstr "Export to CSV"
+
+#: notre_application/templates/suivi.html:24
+msgid "Ajouter une opération"
+msgstr "Add an operation"
+
+#: notre_application/templates/suivi.html:25
+msgid "Documentez vos paramètres, observations et jeux de données associés."
+msgstr "Document your parameters, observations, and associated datasets."
+
+#: notre_application/templates/suivi.html:38
+msgid "Ajouter au suivi"
+msgstr "Add to tracking"
+
+#: notre_application/templates/suivi.html:46
+msgid "Journal des opérations"
+msgstr "Operation log"
+
+#: notre_application/templates/suivi.html:47
+#, python-format
+msgid "%(counter)s entrée"
+msgid_plural "%(counter)s entrées"
+msgstr[0] "%(counter)s entry"
+msgstr[1] "%(counter)s entries"
+
+#: notre_application/templates/suivi.html:51
+msgid "Filtrer par type d’opération"
+msgstr "Filter by operation type"
+
+#: notre_application/templates/suivi.html:52
+msgid "Toutes"
+msgstr "All"
+
+#: notre_application/templates/suivi.html:93
+msgid "Aucune opération enregistrée pour ce filtre."
+msgstr "No operation recorded for this filter."
+
+#: notre_application/views.py:64
+msgid "Fichiers importés et analysés."
+msgstr "Files imported and analyzed."
+
+#: notre_application/views.py:82
+#, python-format
+msgid "Impossible de créer la démonstration : %s"
+msgstr "Unable to create demo: %s"
+
+#: notre_application/views.py:94
+#, python-format
+msgid "« %s » a été supprimé."
+msgstr "\"%s\" has been deleted."
+
+#: notre_application/views.py:158
+#, fuzzy
+#| msgid "Ajouter au suivi"
+msgid "Opération ajoutée au suivi."
+msgstr "Add to tracking"

@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Dataset(models.Model):
@@ -55,19 +56,19 @@ class Operation(models.Model):
     """Une opération réalisée par un·e chercheur·euse, pour le suivi (traçabilité)."""
 
     TYPES = [
-        ("importation", "Importation"),
-        ("pretraitement", "Prétraitement"),
-        ("analyse", "Analyse"),
-        ("visualisation", "Visualisation"),
-        ("note", "Note"),
+        ("importation", _("Importation")),
+        ("pretraitement", _("Prétraitement")),
+        ("analyse", _("Analyse")),
+        ("visualisation", _("Visualisation")),
+        ("note", _("Note")),
     ]
 
-    type = models.CharField("Type", max_length=20, choices=TYPES, default="note")
-    description = models.CharField("Description", max_length=300)
-    details = models.TextField("Détails (paramètres, remarques)", blank=True)
-    auteur = models.CharField("Réalisée par", max_length=80, blank=True)
+    type = models.CharField(_("Type"), max_length=20, choices=TYPES, default="note")
+    description = models.CharField(_("Description"), max_length=300)
+    details = models.TextField(_("Détails (paramètres, remarques)"), blank=True)
+    auteur = models.CharField(_("Réalisée par"), max_length=80, blank=True)
     dataset = models.ForeignKey(
-        Dataset, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="Jeu de données"
+        Dataset, null=True, blank=True, on_delete=models.SET_NULL, verbose_name=_("Jeu de données")
     )
     created_at = models.DateTimeField(auto_now_add=True)
 

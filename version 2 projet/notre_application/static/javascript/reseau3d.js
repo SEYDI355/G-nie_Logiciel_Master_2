@@ -9,7 +9,7 @@
   if (!labo || !canvas) { return; }
   var $ = function (id) { return document.getElementById(id); };
   var message = $('message-scene');
-  if (!window.THREE) { message.textContent = 'La bibliothèque 3D n’a pas pu être chargée (connexion Internet nécessaire).'; return; }
+  if (!window.THREE) { message.textContent = gettext('La bibliothèque 3D n’a pas pu être chargée (connexion Internet nécessaire).'); return; }
 
   var FOND = 0x0f1c19;
   var RAYON_NOEUD = 1.6;
@@ -19,7 +19,7 @@
 
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true }); }
-  catch (e) { message.textContent = 'WebGL n’est pas disponible sur ce navigateur : le réseau 3D ne peut pas s’afficher.'; return; }
+  catch (e) { message.textContent = gettext('WebGL n’est pas disponible sur ce navigateur : le réseau 3D ne peut pas s’afficher.'); return; }
   renderer.setClearColor(FOND, 1);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   var scene = new THREE.Scene();
@@ -139,7 +139,7 @@
     S.survol = -1;
     remplirRecherche();
     var nbReactions = S.noeuds.filter(function (n) { return n.t === 'r'; }).length;
-    $('info-reseau').textContent = (N - nbReactions) + ' métabolites' + (nbReactions ? ', ' + nbReactions + ' réactions' : '') + ', ' + E + ' liens';
+    $('info-reseau').textContent = (N - nbReactions) + gettext(' métabolites') + (nbReactions ? ', ' + nbReactions + gettext(' réactions') : '') + ', ' + E + ' liens';
     appliquer();
   }
 
@@ -244,28 +244,28 @@
   }
   function afficherDetail(i) {
     var z = $('detail-contenu'); z.replaceChildren();
-    if (i < 0) { txt(z, 'p', 'Cliquez sur un point du réseau.', 'muted'); return; }
+    if (i < 0) { txt(z, 'p', gettext('Cliquez sur un point du réseau.'), 'muted'); return; }
     var n = S.noeuds[i];
     if (n.t === 'r') {
-      txt(z, 'h3', 'Réaction ' + n.id);
-      txt(z, 'p', (n.g || 0) + ' gène(s) associé(s)' + ((n.ec && n.ec.length) ? ', EC ' + n.ec.join(', ') : '') + '.');
+      txt(z, 'h3', gettext('Réaction ') + n.id);
+      txt(z, 'p', (n.g || 0) + gettext(' gène(s) associé(s)') + ((n.ec && n.ec.length) ? ', EC ' + n.ec.join(', ') : '') + '.');
     } else {
       txt(z, 'h3', libelle(i));
       var p = txt(z, 'p', 'Identifiant KEGG : ');
       if (/^C\d{5}$/.test(n.id)) { var a = txt(p, 'a', n.id); a.href = 'https://www.kegg.jp/entry/' + n.id; a.target = '_blank'; a.rel = 'noopener'; } else { p.appendChild(document.createTextNode(n.id)); }
       var m = S.mesures ? S.mesures[n.id] : null;
-      if (S.mesures && !m) { txt(z, 'p', 'Non mesuré dans ce jeu de données.', 'muted'); }
+      if (S.mesures && !m) { txt(z, 'p', gettext('Non mesuré dans ce jeu de données.'), 'muted'); }
       if (m) {
-        var etiquette = { hausse: 'plus abondant en ' + S.condition, baisse: 'plus abondant en ' + S.reference, ns: 'pas de différence significative' }[m.significance] || m.significance;
+        var etiquette = { hausse: gettext('plus abondant en ') + S.condition, baisse: gettext('plus abondant en ') + S.reference, ns: gettext('pas de différence significative') }[m.significance] || m.significance;
         var b = txt(z, 'p', ''); txt(b, 'span', etiquette, 'badge-sig badge-' + m.significance);
-        txt(z, 'p', 'log2 fold change (' + S.condition + ' / ' + S.reference + ') : ' + fmt(m.log2fc));
-        txt(z, 'p', 'Abondance moyenne : ' + fmt(m.control_value, 0) + ' (' + S.reference + ') contre ' + fmt(m.value, 0) + ' (' + S.condition + ')');
-        txt(z, 'p', 'p-value : ' + fmtP(m.pvalue) + ', ajustée (BH) : ' + fmtP(m.padj_bh));
+        txt(z, 'p', gettext('log2 fold change') + ' (' + S.condition + ' / ' + S.reference + ') : ' + fmt(m.log2fc));
+        txt(z, 'p', gettext('Abondance moyenne') + ' : ' + fmt(m.control_value, 0) + ' (' + S.reference + ') ' + gettext('contre') + ' ' + fmt(m.value, 0) + ' (' + S.condition + ')');
+        txt(z, 'p', 'p-value : ' + fmtP(m.pvalue) + gettext(', ajustée (BH) : ') + fmtP(m.padj_bh));
       }
     }
-    txt(z, 'p', 'Connexions : ' + n.d + (n.b ? ', centralité : ' + fmt(n.b, 3) : ''));
+    txt(z, 'p', 'Connexions : ' + n.d + (n.b ? gettext(', centralité : ') + fmt(n.b, 3) : ''));
     if (n.v && n.v.length) {
-      txt(z, 'p', 'Voies métaboliques (' + n.v.length + ') :');
+      txt(z, 'p', gettext('Voies métaboliques (') + n.v.length + ') :');
       var ul = document.createElement('ul'); n.v.slice(0, 8).forEach(function (k) { txt(ul, 'li', nomVoie(k)); });
       if (n.v.length > 8) { txt(ul, 'li', '… et ' + (n.v.length - 8) + ' autres'); }
       z.appendChild(ul);
@@ -294,7 +294,7 @@
     var ol = $('top-liste'); ol.replaceChildren();
     var tops = topIndices();
     var avec = !!(S.st && S.st.donnees) && !S.listeDegre;
-    $('titre-top').textContent = avec ? 'Métabolites concernés' : (S.voie >= 0 ? 'Les plus connectés de cette voie' : 'Les plus connectés');
+    $('titre-top').textContent = avec ? gettext('Métabolites concernés') : (S.voie >= 0 ? gettext('Les plus connectés de cette voie') : gettext('Les plus connectés'));
     tops.forEach(function (i) {
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.className = 'lien-noeud';
@@ -309,18 +309,18 @@
     S.noeuds.forEach(function (n, i) { if (!S.st || S.st.vis[i]) { if (n.t === 'r') { nr++; } else { nm++; } } });
     if (S.voie < 0) { nm = S.noeuds.length; nr = 0; S.noeuds.forEach(function (n) { if (n.t === 'r') { nr++; } }); nm -= nr; nl = S.aretes.length; }
     else { S.aretes.forEach(function (e) { if (!S.st || (S.st.vis[e[0]] && S.st.vis[e[1]])) { nl++; } }); }
-    $('info-reseau').textContent = (S.voie >= 0 ? nomVoie(S.voie) + ' : ' : '') + nm + ' métabolites' + (nr ? ', ' + nr + ' réactions' : '') + ', ' + nl + ' liens';
+    $('info-reseau').textContent = (S.voie >= 0 ? nomVoie(S.voie) + ' : ' : '') + nm + gettext(' métabolites') + (nr ? ', ' + nr + gettext(' réactions') : '') + ', ' + nl + ' liens';
   }
   function majLegende() {
     var z = $('legende'); z.replaceChildren();
     var ul = document.createElement('ul');
     var ligne = function (hex, texte) { var li = document.createElement('li'); var p = document.createElement('i'); p.className = 'pastille'; p.style.background = hex; li.appendChild(p); li.appendChild(document.createTextNode(texte)); ul.appendChild(li); };
     if (S.mesures) {
-      ligne(COUL.ref, 'Plus abondant en ' + S.reference); ligne(COUL.cond, 'Plus abondant en ' + S.condition);
-      ligne(COUL.mesure, 'Mesuré, sans différence nette'); ligne(S.voie >= 0 ? COUL.absentVoie : COUL.absent, 'Non mesuré dans ce jeu');
-      txt(z, 'p', 'La taille d’un point suit |log2FC|.');
-    } else { ligne(COUL.neutre, 'Métabolite'); txt(z, 'p', 'Chargez un jeu de données pour colorer le réseau selon la condition.'); }
-    if (S.graphe === 'bip') { ligne(COUL.reaction, 'Réaction (enzyme)'); }
+      ligne(COUL.ref, gettext('Plus abondant en ') + S.reference); ligne(COUL.cond, gettext('Plus abondant en ') + S.condition);
+      ligne(COUL.mesure, gettext('Mesuré, sans différence nette')); ligne(S.voie >= 0 ? COUL.absentVoie : COUL.absent, gettext('Non mesuré dans ce jeu'));
+      txt(z, 'p', gettext('La taille d’un point suit |log2FC|.'));
+    } else { ligne(COUL.neutre, gettext('Métabolite')); txt(z, 'p', gettext('Chargez un jeu de données pour colorer le réseau selon la condition.')); }
+    if (S.graphe === 'bip') { ligne(COUL.reaction, gettext('Réaction (enzyme)')); }
     z.appendChild(ul);
   }
   function remplirRecherche() {
@@ -332,7 +332,7 @@
     var trouve = -1;
     S.noeuds.forEach(function (n, i) { if (trouve < 0 && n.t !== 'r' && (n.id.toLowerCase() === v || (n.nom && n.nom.toLowerCase() === v))) { trouve = i; } });
     if (trouve < 0) { S.noeuds.forEach(function (n, i) { if (trouve < 0 && n.t !== 'r' && ((n.nom && n.nom.toLowerCase().indexOf(v) >= 0) || n.id.toLowerCase().indexOf(v) >= 0)) { trouve = i; } }); }
-    if (trouve < 0) { message.textContent = 'Aucun métabolite ne correspond à « ' + valeur + ' ».'; return; }
+    if (trouve < 0) { message.textContent = gettext('Aucun métabolite ne correspond à « ') + valeur + ' ».'; return; }
     message.textContent = ''; selectionner(trouve);
   }
 
@@ -443,7 +443,7 @@
   /* ---------- données par condition (partie « données ») ---------- */
   function chargerMesures(condition) {
     if (!labo.dataset.mesures) { return Promise.resolve(); }
-    $('aide-condition').textContent = 'Chargement des mesures…';
+    $('aide-condition').textContent = gettext('Chargement des mesures…');
     return fetch(labo.dataset.mesures + (condition ? '?condition=' + encodeURIComponent(condition) : ''), { headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) { throw new Error(d.error || 'Erreur serveur'); } return d; }); })
       .then(function (d) {
@@ -452,12 +452,12 @@
         var sel = $('cond-comparee'); sel.replaceChildren();
         sm.conditions.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; o.selected = c === sm.selected_condition; sel.appendChild(o); });
         sel.hidden = sm.conditions.length <= 1;                   // une seule condition à comparer : rien à choisir, on masque la liste
-        $('lib-ref').textContent = 'En ' + sm.control_condition + ' (référence)';
+        $('lib-ref').textContent = 'En ' + sm.control_condition + gettext(' (référence)');
         $('lib-cond').textContent = 'En ' + sm.selected_condition;
-        $('aide-condition').textContent = 'Les métabolites concernés sont ceux dont l’abondance diffère significativement (p < 0,05 et |log2FC| > 1).';
+        $('aide-condition').textContent = gettext('Les métabolites concernés sont ceux dont l’abondance diffère significativement (p < 0,05 et |log2FC| > 1).');
         var dl = $('resume'); dl.replaceChildren();
-        [['Conditions', sm.control_condition + ' / ' + sm.selected_condition], ['Métabolites comparés', sm.total_rows], ['Retrouvés dans le réseau', sm.in_graph_count],
-         ['Significatifs', sm.significant_count]].forEach(function (p) { txt(dl, 'dt', p[0]); txt(dl, 'dd', String(p[1])); });
+        [[gettext('Conditions'), sm.control_condition + ' / ' + sm.selected_condition], [gettext('Métabolites comparés'), sm.total_rows], [gettext('Retrouvés dans le réseau'), sm.in_graph_count],
+         [gettext('Significatifs'), sm.significant_count]].forEach(function (p) { txt(dl, 'dt', p[0]); txt(dl, 'dd', String(p[1])); });
         if (sm.unmapped_examples && sm.unmapped_examples.length) { txt(dl, 'dt', 'Non reconnus'); txt(dl, 'dd', sm.unmapped_examples.slice(0, 4).join(', ')); }
         appliquer(); if (S.selection >= 0) { afficherDetail(S.selection); }
         recentrer();
@@ -472,12 +472,12 @@
   }
   function ouvrirFigure(type) {
     var url = labo.dataset[type];
-    if (!url || !window.Plotly) { message.textContent = !window.Plotly ? 'Plotly n’a pas pu être chargé (connexion Internet nécessaire).' : ''; return; }
+    if (!url || !window.Plotly) { message.textContent = !window.Plotly ? gettext('Plotly n’a pas pu être chargé (connexion Internet nécessaire).') : ''; return; }
     S.figure = type;
     $('scene').hidden = true; $('vue-figure').hidden = false;
     var zone = $('graphe-plotly'); zone.replaceChildren(); zone.classList.remove('volcano-sombre'); txt(zone, 'p', 'Calcul de la figure…', 'muted');
-    var enVoie = S.voie >= 0, suffixe = enVoie ? ' — voie : ' + nomVoie(S.voie) : '';
-    $('titre-figure').textContent = (type === 'volcano' ? 'Volcano plot' : (enVoie ? 'Heatmap des métabolites : ' : 'Heatmap des métabolites les plus changés : ') + S.reference + ' et ' + S.condition) + suffixe;
+    var enVoie = S.voie >= 0, suffixe = enVoie ? gettext(' — voie : ') + nomVoie(S.voie) : '';
+    $('titre-figure').textContent = (type === 'volcano' ? gettext('Volcano plot') : (enVoie ? gettext('Heatmap des métabolites : ') : gettext('Heatmap des métabolites les plus changés : ')) + S.reference + ' ' + gettext('et') + ' ' + S.condition) + suffixe;
     var q = '?condition=' + encodeURIComponent(S.condition);
     if (enVoie) {                                              // la figure ne porte que sur les métabolites de la voie choisie
       var ids = []; S.noeuds.forEach(function (n) { if (n.t !== 'r' && n.v && n.v.indexOf(S.voie) >= 0) { ids.push(n.id); } });
@@ -488,7 +488,7 @@
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) { throw new Error(d.error || 'Erreur serveur'); } return d; }); })
       .then(function (d) {
         zone.replaceChildren();
-        if (type === 'volcano' && !d.ids.length) { txt(zone, 'p', 'Aucun métabolite de cette voie n’est mesuré dans ce jeu de données.', 'muted'); return; }
+        if (type === 'volcano' && !d.ids.length) { txt(zone, 'p', gettext('Aucun métabolite de cette voie n’est mesuré dans ce jeu de données.'), 'muted'); return; }
         (type === 'volcano' ? tracerVolcano : tracerHeatmap)(zone, d);
       })
       .catch(function (e) { zone.replaceChildren(); txt(zone, 'p', 'Figure indisponible : ' + e.message, 'error'); });
@@ -535,7 +535,7 @@
     });
     var ordre = d.noms.map(function (_, i) { return i; }).sort(function (a, b) { return (pts[b].sig - pts[a].sig) || (d.neg_log10_p[b] - d.neg_log10_p[a]); });
     var variantes = { sig: placerEtiquettes(ordre.filter(function (i) { return pts[i].sig; }), pts, plotW, plotH), all: placerEtiquettes(ordre, pts, plotW, plotH), none: {} };
-    var groupes = [['baisse', 'Sous-exprimés significatifs', C.baisse], ['hausse', 'Sur-exprimés significatifs', C.hausse], ['ns', 'Non significatifs', C.ns]];
+    var groupes = [['baisse', gettext('Sous-exprimés significatifs'), C.baisse], ['hausse', gettext('Sur-exprimés significatifs'), C.hausse], ['ns', gettext('Non significatifs'), C.ns]];
     var indices = groupes.map(function (g) { var k = []; d.significance.forEach(function (s, i) { if (s === g[0]) { k.push(i); } }); return k; });
     function textes(v) { return indices.map(function (k) { return k.map(function (i) { return variantes[v][i] ? pts[i].etiq : ''; }); }); }
     function positions(v) { return indices.map(function (k) { return k.map(function (i) { return variantes[v][i] || 'top right'; }); }); }
@@ -558,16 +558,16 @@
     Plotly.newPlot(zone, traces, {
       paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: 'Roboto, Atkinson Hyperlegible, system-ui, sans-serif', color: C.texte, size: 13 },
       height: HAUT, margin: MG,
-      title: { text: 'Volcano Plot des Métabolites (' + d.condition + ' vs ' + d.reference + ')', x: 0.01, xanchor: 'left', y: 0.97, yanchor: 'top', font: { size: 19, color: C.titre } },
-      xaxis: Object.assign({ title: { text: 'log2(Fold Change)', standoff: 10 }, range: [-xmax, xmax], dtick: xmax <= 5 ? 0.5 : 1 }, axe),
-      yaxis: Object.assign({ title: { text: '-log10(p-value)', standoff: 10 }, range: [0, ymax], dtick: 1 }, axe),
+      title: { text: gettext('Volcano Plot des Métabolites') + ' (' + d.condition + ' vs ' + d.reference + ')', x: 0.01, xanchor: 'left', y: 0.97, yanchor: 'top', font: { size: 19, color: C.titre } },
+      xaxis: Object.assign({ title: { text: gettext('log2(Fold Change)'), standoff: 10 }, range: [-xmax, xmax], dtick: xmax <= 5 ? 0.5 : 1 }, axe),
+      yaxis: Object.assign({ title: { text: gettext('-log10(p-value)'), standoff: 10 }, range: [0, ymax], dtick: 1 }, axe),
       legend: { orientation: 'h', x: 0, xanchor: 'left', y: 1.02, yanchor: 'bottom', font: { color: C.texte, size: 13 }, itemsizing: 'constant' },
       hoverlabel: { bgcolor: '#2c2f34', bordercolor: '#4b4f55', font: { color: C.titre } },
       updatemenus: [{ type: 'buttons', direction: 'right', x: 0.5, xanchor: 'center', y: -0.23, yanchor: 'top', active: depart === 'all' ? 1 : 0,
                       bgcolor: '#2c2f34', bordercolor: '#4b4f55', font: { color: C.texte, size: 12 }, pad: { t: 0, b: 0, l: 4, r: 4 },
                       buttons: [bouton('Noms des significatifs', 'sig'), bouton('Tous les noms', 'all'), bouton('Aucun nom', 'none')] }]
     }, { responsive: true, displaylogo: false });
-    zone.on('plotly_click', function (ev) { var id = ev.points[0].customdata; if (id) { fermerFigure(); if (!selectionnerParId(id)) { message.textContent = 'Ce métabolite n’est pas dans le réseau affiché.'; } } });
+    zone.on('plotly_click', function (ev) { var id = ev.points[0].customdata; if (id) { fermerFigure(); if (!selectionnerParId(id)) { message.textContent = gettext('Ce métabolite n’est pas dans le réseau affiché.'); } } });
   }
   function tracerHeatmap(zone, d) {
     var shapes = [], notes = [], debut = 0;
@@ -619,7 +619,7 @@
   }
   $('filtre-voie').addEventListener('change', function () { choisirVoie(Number(this.value)); });
   $('opt-masquer').addEventListener('change', function () { S.masquer = this.checked; appliquer(); });
-  $('opt-rotation').addEventListener('change', function () { S.auto = this.checked && !reduit; if (this.checked && reduit) { this.checked = false; message.textContent = 'La rotation automatique est désactivée par vos réglages « réduire les animations ».'; } });
+  $('opt-rotation').addEventListener('change', function () { S.auto = this.checked && !reduit; if (this.checked && reduit) { this.checked = false; message.textContent = gettext('La rotation automatique est désactivée par vos réglages « réduire les animations ».'); } });
   $('opt-reactions').addEventListener('change', function () { construire(this.checked ? 'bip' : 'mono'); if (S.voie >= 0) { recentrer(); } });
   $('recentrer').addEventListener('click', recentrer);
   $('recherche').addEventListener('change', function () { chercher(this.value); });
@@ -637,7 +637,7 @@
       .catch(function () { /* hors connexion : les identifiants restent affichés */ });
   }
   fetch(labo.dataset.reseau)
-    .then(function (r) { if (!r.ok) { throw new Error('réseau introuvable (' + r.status + ')'); } return r.json(); })
+    .then(function (r) { if (!r.ok) { throw new Error(gettext('réseau introuvable (') + r.status + ')'); } return r.json(); })
     .then(function (data) {
       S.data = data;
       var sel = $('filtre-voie');
@@ -649,6 +649,6 @@
     })
     .then(function () { appliquerNomsKegg(); })
     .then(function () { cam.dist = voulu.dist; cam.cible.copy(voulu.cible); S.dirty = true; })
-    .catch(function (e) { message.textContent = 'Le réseau n’a pas pu être chargé : ' + e.message; });
+    .catch(function (e) { message.textContent = gettext('Le réseau n’a pas pu être chargé : ') + e.message; });
   requestAnimationFrame(boucle);
 })();
