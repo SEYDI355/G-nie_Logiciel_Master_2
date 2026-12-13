@@ -1,0 +1,54 @@
+{% load static i18n %}
+<!-- Réseau 2D (Cytoscape.js) : barre compacte, analyse de flux et canvas pleine largeur -->
+<section class="vue-reseau2d" id="tab-network" hidden
+  data-kegg-url="{% url 'notre_application:api_curation_export_json' %}"
+  data-measurements-url="{% url 'notre_application:api_mesures' dataset.pk %}"
+  data-curation-url="{% url 'notre_application:api_curation' %}"
+  data-stoich-url="{% url 'notre_application:api_stoichiometry_csv' %}">
+  <div class="vue-figure-tete">
+    <h2>{% trans "Réseau métabolique 2D" %}</h2>
+    <button type="button" class="btn btn-secondaire btn-petit" id="fermer-2d">{% trans "Retour au réseau 3D" %}</button>
+  </div>
+  <p class="muted net-note" id="info-vue-2d"></p>
+
+  <div class="net-toolbar">
+    <div class="recherche-boite">
+      <svg class="ico recherche-icone" width="16" height="16" aria-hidden="true"><use href="#ico-recherche"/></svg>
+      <label for="reseau2d-recherche" class="sr-only">{% trans "Recherche" %}</label>
+      <input type="search" id="reseau2d-recherche" placeholder="C01083, Trehalose, R00...">
+    </div>
+    <div class="net-actions">
+      <button type="button" id="reseau2d-recentrer" class="btn btn-sm">{% trans "Recentrer" %}</button>
+      <details class="menu-export">
+        <summary class="btn btn-secondaire btn-sm">
+          <svg class="ico" width="14" height="14" aria-hidden="true"><use href="#ico-export"/></svg>
+          <span>{% trans "Exporter" %} ▾</span>
+        </summary>
+        <div class="menu-export-liste">
+          <button type="button" id="reseau2d-export-png">{% trans "Export PNG" %}</button>
+          <a href="{% url 'notre_application:api_curation_export_json' %}">{% trans "Export JSON" %}</a>
+          <button type="button" id="reseau2d-export-stoech">{% trans "Matrice stœchiométrique" %}</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <details class="net-curation-bar">
+    <summary>{% trans "Analyse de flux : chemin métabolique & knock-out" %}</summary>
+    <form id="flux-form-chemin" class="net-flux-row">
+      <input type="text" id="flux-depart" list="curation-liste-noeuds" placeholder="{% trans 'Départ (ex. C00031)' %}" required>
+      <span>→</span>
+      <input type="text" id="flux-arrivee" list="curation-liste-noeuds" placeholder="{% trans 'Arrivée (ex. C01083)' %}" required>
+      <button type="submit" class="btn btn-sm">{% trans "Chercher un chemin" %}</button>
+      <button type="button" id="flux-effacer" class="btn btn-secondaire btn-sm">{% trans "Effacer" %}</button>
+      <button type="button" id="flux-reinit-ko" class="btn btn-secondaire btn-sm">{% trans "Réinitialiser KO" %}</button>
+    </form>
+    <p id="flux-resultat" class="net-flux-result"></p>
+    <div class="net-ko-bar"><strong>{% trans "Knock-outs actifs :" %}</strong> <span id="flux-liste-ko"></span></div>
+  </details>
+
+  <p id="reseau2d-resume" class="muted net-note">{% trans "Ouvrez cet onglet pour charger le réseau métabolique KEGG." %}</p>
+
+  <div id="reseau2d-canvas"></div>
+  <div id="reseau2d-legende" class="legend"></div>
+</section>

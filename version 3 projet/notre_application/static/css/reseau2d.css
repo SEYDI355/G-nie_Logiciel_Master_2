@@ -1,0 +1,144 @@
+/* ===== Réseau 2D (Cytoscape.js) : mise en page 3 colonnes ===== */
+.options-2d, .panneau-2d-droite { display: none; }
+.labo.mode-2d { grid-template-columns: 268px minmax(0, 1fr) 330px; }
+.labo.mode-2d .options-3d,
+.labo.mode-2d .labo-droite .detail,
+.labo.mode-2d .labo-droite .top-section { display: none; }
+.labo.mode-2d .options-2d,
+.labo.mode-2d .panneau-2d-droite { display: block; }
+
+.vue-reseau2d {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.vue-reseau2d[hidden], .barre-reseau[hidden] { display: none; }
+.vue-reseau2d .vue-figure-tete { margin-bottom: 8px; }
+.net-note { margin: 0 0 10px; font-size: 13px; }
+
+/* Barre d'actions compacte (1 ligne) */
+.net-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.net-toolbar input[type=search] { padding: 8px 10px 8px 34px; font-size: 13.5px; }
+.net-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.net-actions-top { margin-top: 8px; }
+
+/* Menu déroulant Exporter (HTML natif <details>) */
+.menu-export { position: relative; }
+.menu-export summary { list-style: none; }
+.menu-export summary::-webkit-details-marker { display: none; }
+.menu-export-liste {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+.menu-export-liste button, .menu-export-liste a {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu-export-liste button:hover, .menu-export-liste a:hover {
+  background: var(--moss-tint);
+  color: var(--moss-dark);
+}
+
+/* Canvas Cytoscape pleine largeur & légende */
+#reseau2d-canvas {
+  height: calc(100vh - 285px);
+  min-height: 500px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  position: relative;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: 13.5px; align-items: center; }
+.net-grad-bar { height: 10px; border-radius: 4px; width: 200px; margin: 4px 0; }
+.net-grad-seq { background: linear-gradient(to right, #fef08a, #f97316, #991b1b); }
+.net-grad-div { background: linear-gradient(to right, #2563eb, #f8fafc, #dc2626); }
+.net-grad-labels { display: flex; justify-content: space-between; width: 200px; font-size: 12px; color: var(--muted); font-weight: 700; }
+.swatch-unmeasured { background: #e2e8f0; border: 1px solid #64748b; }
+.swatch-inferred { background: #cbd5e1; border: 1px solid #64748b; }
+.swatch-measured { background: #f97316; border: 2px solid #15231f; }
+.swatch-pmeo { background: #16a34a; border-radius: 3px; }
+.swatch-ref { background: #94a3b8; border-radius: 3px; }
+
+/* Inspecteur & curation 2D dans le panneau droit */
+.net-inspector {
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-height: 46vh;
+  overflow-y: auto;
+  font-size: 13px;
+}
+.net-inspector h3 { margin: 0 0 8px; font-size: 15px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.net-kv { margin: 7px 0; word-break: break-word; }
+.net-kv strong { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); }
+.net-badge, .flux-badge { color: #fff; }
+.net-badge-mesure { background: #3e7b45; }
+.net-badge-kegg { background: #64748b; }
+.net-badge-pmeo { background: #16a34a; }
+.net-badge-arete { background: #334155; }
+
+.net-curation-bar {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.net-curation-bar summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.net-curation-pile { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.net-curation-form { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.net-curation-form input, .net-curation-form textarea, .net-curation-form select { padding: 6px 8px; font-size: 12.5px; border: 1px solid var(--line-strong); border-radius: 6px; font: inherit; }
+.net-curation-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.net-curation-list-wrap { margin-top: 10px; }
+.net-curation-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 5px; max-height: 150px; overflow-y: auto; }
+.net-curation-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.net-curation-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
+.net-curation-box h4 { margin: 0 0 6px; font-size: 13px; color: var(--violet); }
+.net-curation-notes { margin: 0 0 8px; padding-left: 16px; font-size: 12.5px; }
+
+/* Analyse de flux & knock-out */
+.net-flux-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.net-flux-row input { padding: 6px 8px; font-size: 12.5px; border: 1px solid var(--line-strong); border-radius: 6px; flex: 1 1 150px; min-width: 140px; width: auto; }
+.net-flux-result { margin: 8px 0 6px; font-size: 12.5px; line-height: 1.5; }
+.net-ko-bar { font-size: 12.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flux-ok { background: var(--vert-ok); }
+.flux-alt { background: var(--orange-alt); }
+.flux-cut { background: var(--rouge-ko); }
+.ko-pill { background: #fee2e2; color: #991b1b; }
+@media (max-width: 1180px) { .labo.mode-2d { grid-template-columns: 1fr; } }

@@ -1,0 +1,70 @@
+{% load static i18n %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as LANGUAGES %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tardigrade Biological Mapping{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{% static 'images/logo-tbm-icone.png' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/composants.css' %}">
+  {% block styles %}{% endblock %}
+</head>
+<body class="{% block classe_corps %}{% endblock %}">
+  {% include "partials/icones.svg" %}
+  {% block fond %}{% endblock %}
+
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="marque" href="{% url 'notre_application:accueil' %}">
+        <img src="{% static 'images/logo-tbm.png' %}" alt="" width="92" height="48">
+        <span class="marque-texte">
+          <strong>Tardigrade</strong>
+          <span>Biological Mapping</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="{% trans 'Navigation principale' %}">
+        <a href="{% url 'notre_application:accueil' %}"{% if request.resolver_match.url_name == 'accueil' %} aria-current="page"{% endif %}>
+          <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-accueil"/></svg>
+          <span>{% trans "Accueil" %}</span>
+        </a>
+        <a href="{% url 'notre_application:suivi' %}"{% if request.resolver_match.url_name == 'suivi' %} aria-current="page"{% endif %}>
+          <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-suivi"/></svg>
+          <span>{% trans "Suivi" %}</span>
+        </a>
+        <form action="{% url 'set_language' %}" method="post" class="lang-switcher">
+          {% csrf_token %}
+          <input name="next" type="hidden" value="{{ request.get_full_path }}">
+          <select name="language" onchange="this.form.submit()" aria-label="{% trans 'Choisir la langue' %}" class="lang-select">
+            {% for lang_code, lang_name in LANGUAGES %}
+              <option value="{{ lang_code }}"{% if lang_code == LANGUAGE_CODE %} selected{% endif %}>{{ lang_name }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </nav>
+    </div>
+  </header>
+  <main class="contenu">
+    {% for message in messages %}<p class="msg {{ message.tags }}">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="pied-page">
+    <div class="pied-interieur">
+      <span><strong>Tardigrade Biological Mapping</strong> · {% trans "Exploration métabolomique KEGG" %}</span>
+      <span class="pied-liens">
+        <a href="{% url 'notre_application:accueil' %}">{% trans "Accueil" %}</a>
+        <a href="{% url 'notre_application:fonctionnalites' %}">{% trans "Fonctionnalités" %}</a>
+        <a href="{% url 'notre_application:suivi' %}">{% trans "Suivi" %}</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="{% url 'javascript-catalog' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

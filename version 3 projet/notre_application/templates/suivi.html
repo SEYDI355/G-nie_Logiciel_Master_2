@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% trans "Suivi : Tardigrade Biological Mapping" %}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/suivi.css' %}">
+{% endblock %}
+{% block classe_corps %}page-suivi{% endblock %}
+{% block content %}
+<div class="suivi-conteneur">
+  <header class="page-entete">
+    <div>
+      <span class="fonction-etiquette">{% trans "Cahier de laboratoire" %}</span>
+      <h1>{% trans "Suivi & traçabilité" %}</h1>
+      <p class="muted">{% trans "Consignez chaque étape d’importation, de prétraitement ou d’interprétation pour garantir la reproductibilité de vos analyses." %}</p>
+    </div>
+    <a class="btn btn-secondaire" href="{% url 'notre_application:suivi_export' %}">
+      <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-export"/></svg>
+      <span>{% trans "Exporter en CSV" %}</span>
+    </a>
+  </header>
+
+  <div class="suivi-grille">
+    <section class="panel suivi-formulaire">
+      <div class="panel-tete">
+        {% if operation_editee %}
+          <h2>{% trans "Modifier l'opération" %}</h2>
+          <p class="muted">{% trans "Corrigez ou complétez les informations de cette entrée (sa date initiale est conservée)." %}</p>
+        {% else %}
+          <h2>{% trans "Ajouter une opération" %}</h2>
+          <p class="muted">{% trans "Documentez vos paramètres, observations et jeux de données associés." %}</p>
+        {% endif %}
+      </div>
+      <form method="post" action="{% url 'notre_application:suivi' %}">
+        {% csrf_token %}
+        {% if operation_editee %}<input type="hidden" name="edit_id" value="{{ operation_editee.pk }}">{% endif %}
+        {% if type_filtre %}<input type="hidden" name="type_filtre" value="{{ type_filtre }}">{% endif %}
+        {% include "partials/champs_form.html" %}
+        <div class="champ-action{% if operation_editee %} suivi-actions-form{% endif %}">
+          <button type="submit" class="btn btn-plein">
+            {% if operation_editee %}{% trans "Enregistrer les modifications" %}{% else %}{% trans "Ajouter au suivi" %}{% endif %}
+          </button>
+          {% if operation_editee %}
+            <a class="btn btn-secondaire" href="{% url 'notre_application:suivi' %}{% if type_filtre %}?type={{ type_filtre }}{% endif %}">{% trans "Annuler" %}</a>
+          {% endif %}
+        </div>
+      </form>
+    </section>
+
+    <section class="suivi-journal-zone">
+      <div class="entete-liste">
+        <div class="entete-liste-titre">
+          <h2>{% trans "Journal des opérations" %}</h2>
+          <span class="pill compteur-pill">{% blocktrans count counter=operations|length %}{{ counter }} entrée{% plural %}{{ counter }} entrées{% endblocktrans %}</span>
+        </div>
+      </div>
+
+      <nav class="puces" aria-label="{% trans 'Filtrer par type d’opération' %}">
+        <a href="{% url 'notre_application:suivi' %}"{% if not type_filtre %} aria-current="true"{% endif %}>{% trans "Toutes" %}</a>
+        {% for valeur, libelle in types %}
+          <a href="?type={{ valeur }}"{% if type_filtre == valeur %} aria-current="true"{% endif %}>{{ libelle }}</a>
+        {% endfor %}
+      </nav>
+
+      {% if operations %}
+        <ul class="journal">
+          {% for o in operations %}
+            <li class="journal-carte journal-{{ o.type }}{% if operation_editee and operation_editee.pk == o.pk %} journal-edition{% endif %}">
+              <div class="journal-haut">
+                <span class="badge badge-{{ o.type }}">{{ o.get_type_display }}</span>
+                <div class="journal-haut-droite">
+                  <time datetime="{{ o.created_at|date:'c' }}">{{ o.created_at|date:"d/m/Y · H:i" }}</time>
+                  <div class="journal-actions">
+                    <a class="btn btn-secondaire btn-xs" href="?edit={{ o.pk }}{% if type_filtre %}&amp;type={{ type_filtre }}{% endif %}">{% trans "Modifier" %}</a>
+                    <form method="post" action="{% url 'notre_application:suivi_supprimer' o.pk %}" onsubmit="return confirm('{% trans "Supprimer cette opération du suivi ?" %}');">
+                      {% csrf_token %}
+                      {% if type_filtre %}<input type="hidden" name="type_filtre" value="{{ type_filtre }}">{% endif %}
+                      <button type="submit" class="btn btn-secondaire btn-xs btn-danger-subtil">{% trans "Supprimer" %}</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <strong class="journal-titre">{{ o.description }}</strong>
+              {% if o.dataset or o.auteur %}
+                <div class="journal-meta">
+                  {% if o.dataset %}
+                    <span class="pill meta-pill">
+                      <svg class="ico" width="13" height="13" aria-hidden="true"><use href="#ico-base"/></svg>
+                      {{ o.dataset.name }}
+                    </span>
+                  {% endif %}
+                  {% if o.auteur %}
+                    <span class="pill meta-pill">
+                      <svg class="ico" width="13" height="13" aria-hidden="true"><use href="#ico-auteur"/></svg>
+                      {{ o.auteur }}
+                    </span>
+                  {% endif %}
+                </div>
+              {% endif %}
+              {% if o.details %}<p class="details">{{ o.details }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="panel etat-vide">
+          <p class="muted">{% trans "Aucune opération enregistrée pour ce filtre." %}</p>
+        </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

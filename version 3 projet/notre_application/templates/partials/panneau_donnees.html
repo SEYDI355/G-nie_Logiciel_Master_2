@@ -1,0 +1,90 @@
+{% load i18n %}
+<!-- À DROITE : inspecteur 2D/3D, curation KEGG et gestion des données -->
+<aside class="labo-droite panel" aria-label="{% trans 'Données' %}">
+  <div class="labo-panneau-tete">
+    <span class="fonction-etiquette">{% trans "Jeux & Inspecteur" %}</span>
+    <h2>{% trans "Données" %}</h2>
+  </div>
+
+  {% if dataset %}
+    <!-- Inspecteur 2D et curation du squelette KEGG (visible en .mode-2d) -->
+    <div class="panneau-2d-droite">
+      <section class="net-inspector" aria-live="polite">
+        <h3>{% trans "Inspecteur d'élément" %}</h3>
+        <div id="reseau2d-details" class="muted">{% trans "Cliquez sur un métabolite, une réaction ou une arête pour afficher ses mesures et annotations KEGG." %}</div>
+      </section>
+
+      <details class="net-curation-bar">
+        <summary>{% trans "Annoter / modifier le squelette KEGG" %} (<span id="curation-compteur">0</span>)</summary>
+        <p id="curation-message" class="muted net-note"></p>
+        <div class="net-curation-pile">
+          <form id="curation-form-noeud" class="net-curation-form">
+            <strong>{% trans "Ajouter un métabolite" %}</strong>
+            <input type="text" name="element_id" placeholder="{% trans 'ID (ex. C_CUSTOM_1)' %}" required>
+            <input type="text" name="label" placeholder="{% trans 'Nom lisible' %}" required>
+            <label for="curation-liens-noeud" class="net-curation-label">{% trans "Lier aux nœuds de la voie (Ctrl/Cmd + clic)" %}</label>
+            <select id="curation-liens-noeud" name="linked_ids" multiple size="4"></select>
+            <input type="text" name="note" placeholder="{% trans 'Note / référence (PMID)' %}">
+            <input type="text" name="auteur" placeholder="{% trans 'Auteur' %}">
+            <button type="submit" class="btn btn-sm">{% trans "Ajouter le métabolite" %}</button>
+          </form>
+          <form id="curation-form-arete" class="net-curation-form">
+            <strong>{% trans "Ajouter un lien / réaction" %}</strong>
+            <input type="text" name="source_id" list="curation-liste-noeuds" placeholder="{% trans 'ID source (ex. C00031)' %}" required>
+            <input type="text" name="target_id" list="curation-liste-noeuds" placeholder="{% trans 'ID cible (ex. C01083)' %}" required>
+            <datalist id="curation-liste-noeuds"></datalist>
+            <input type="text" name="label" placeholder="{% trans 'Nom réaction / enzyme' %}">
+            <input type="text" name="note" placeholder="{% trans 'Note / référence (PMID)' %}">
+            <input type="text" name="auteur" placeholder="{% trans 'Auteur' %}">
+            <button type="submit" class="btn btn-sm">{% trans "Ajouter le lien" %}</button>
+          </form>
+        </div>
+        <div class="net-curation-list-wrap">
+          <strong>{% trans "Curations actives (calque)" %}</strong>
+          <ul id="curation-liste" class="net-curation-list"></ul>
+        </div>
+      </details>
+    </div>
+  {% endif %}
+
+  {% if datasets %}
+    <form method="get" class="champ">
+      <input type="hidden" name="onglet" value="" class="champ-onglet">
+      <label for="choix-jeu">{% trans "Jeu de données" %}</label>
+      <select id="choix-jeu" name="jeu" onchange="this.form.submit()">
+        {% for d in datasets %}<option value="{{ d.pk }}"{% if dataset and d.pk == dataset.pk %} selected{% endif %}>{{ d.name }}</option>{% endfor %}
+      </select>
+      <noscript><button type="submit" class="btn btn-petit">{% trans "Afficher" %}</button></noscript>
+    </form>
+  {% endif %}
+
+  {% if dataset %}
+    <dl class="resume" id="resume"><dt>{% trans "Fichier" %}</dt><dd>{% blocktrans with lignes=dataset.n_lignes|default_if_none:"?" colonnes=dataset.n_colonnes|default_if_none:"?" %}{{ lignes }} lignes, {{ colonnes }} colonnes{% endblocktrans %}</dd></dl>
+    <form method="post" action="{% url 'notre_application:supprimer' dataset.pk %}" onsubmit="return confirm('{% trans "Supprimer ce jeu de données et ses fichiers ?" %}');">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-secondaire btn-petit btn-danger-subtil btn-plein">{% trans "Supprimer ce jeu" %}</button>
+    </form>
+  {% else %}
+    <p class="muted">{% trans "Aucun jeu de données. Importez deux fichiers CSV pour comparer deux conditions (par exemple actif et dormance)." %}</p>
+  {% endif %}
+
+  <details class="import"{% if import_ouvert or not dataset %} open{% endif %}>
+    <summary>{% trans "Importer des fichiers CSV" %}</summary>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="hidden" name="onglet" value="" class="champ-onglet">
+      {% include "partials/champs_form.html" %}
+      <button type="submit" class="btn btn-petit btn-plein">{% trans "Importer et analyser" %}</button>
+    </form>
+  </details>
+
+  <section class="detail" aria-live="polite">
+    <h2>{% trans "Métabolite sélectionné" %}</h2>
+    <div id="detail-contenu"><p class="muted">{% trans "Cliquez sur un point du réseau." %}</p></div>
+  </section>
+
+  <section class="top-section">
+    <h2 id="titre-top">{% trans "Les plus connectés" %}</h2>
+    <ol id="top-liste" class="top-list"></ol>
+  </section>
+</aside>

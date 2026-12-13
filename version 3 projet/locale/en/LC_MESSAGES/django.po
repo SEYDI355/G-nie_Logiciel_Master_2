@@ -1,0 +1,1052 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: notre_application/forms.py:16
+msgid "Importé par"
+msgstr "Imported by"
+
+#: notre_application/forms.py:22
+msgid "Nom du jeu de données"
+msgstr "Dataset name"
+
+#: notre_application/forms.py:23
+msgid "Matrice (CSV)"
+msgstr "Matrix (CSV)"
+
+#: notre_application/forms.py:24
+msgid "Conditions des échantillons (CSV)"
+msgstr "Sample conditions (CSV)"
+
+#: notre_application/forms.py:32
+msgid ""
+"Une ligne par métabolite (colonne « metabolite », « kegg_id » facultative), "
+"une colonne par échantillon."
+msgstr ""
+"One row per metabolite (\"metabolite\" column, optional \"kegg_id\"), one "
+"column per sample."
+
+#: notre_application/forms.py:33
+msgid ""
+"Colonnes « sample » et « condition » (ex. actif / dormance), au moins 3 "
+"échantillons par condition."
+msgstr ""
+"Columns \"sample\" and \"condition\" (e.g. active / dormancy), at least 3 "
+"samples per condition."
+
+#: notre_application/models.py:84
+msgid "Importation"
+msgstr "Import"
+
+#: notre_application/models.py:85
+msgid "Prétraitement"
+msgstr "Preprocessing"
+
+#: notre_application/models.py:86
+msgid "Analyse"
+msgstr "Analysis"
+
+#: notre_application/models.py:87
+#: notre_application/templates/fonctionnalites.html:17
+#: notre_application/templates/partials/panneau_gauche.html:5
+msgid "Visualisation"
+msgstr "Visualization"
+
+#: notre_application/models.py:88
+msgid "Note"
+msgstr "Note"
+
+#: notre_application/models.py:91 notre_application/views/suivi.py:82
+msgid "Type"
+msgstr "Type"
+
+#: notre_application/models.py:92 notre_application/views/suivi.py:82
+msgid "Description"
+msgstr "Description"
+
+#: notre_application/models.py:93
+msgid "Détails (paramètres, remarques)"
+msgstr "Details (parameters, remarks)"
+
+#: notre_application/models.py:94 notre_application/views/suivi.py:82
+msgid "Réalisée par"
+msgstr "Performed by"
+
+#: notre_application/models.py:96
+#: notre_application/templates/partials/panneau_donnees.html:64
+#: notre_application/views/suivi.py:82
+msgid "Jeu de données"
+msgstr "Dataset"
+
+#: notre_application/models.py:122
+msgid "Annoter / Renommer"
+msgstr "Annotate / Rename"
+
+#: notre_application/models.py:123
+msgid "Masquer l'élément"
+msgstr "Hide element"
+
+#: notre_application/models.py:124
+#: notre_application/templates/partials/panneau_donnees.html:21
+msgid "Ajouter un métabolite"
+msgstr "Add a metabolite"
+
+#: notre_application/models.py:125
+msgid "Ajouter un lien"
+msgstr "Add a link"
+
+#: notre_application/models.py:128
+msgid "Nœud"
+msgstr "Node"
+
+#: notre_application/models.py:129
+msgid "Arête"
+msgstr "Edge"
+
+#: notre_application/models.py:132
+msgid "Action"
+msgstr "Action"
+
+#: notre_application/models.py:133
+msgid "Type d'élément"
+msgstr "Element type"
+
+#: notre_application/models.py:134
+msgid "Identifiant élément"
+msgstr "Element ID"
+
+#: notre_application/models.py:135
+msgid "Nœud source"
+msgstr "Source node"
+
+#: notre_application/models.py:136
+msgid "Nœud cible"
+msgstr "Target node"
+
+#: notre_application/models.py:137
+#: notre_application/services/reseau/curation.py:60
+msgid "Libellé"
+msgstr "Label"
+
+#: notre_application/models.py:138
+msgid "Voie KEGG"
+msgstr "KEGG Pathway"
+
+#: notre_application/models.py:139
+msgid "Note / Référence"
+msgstr "Note / Reference"
+
+#: notre_application/models.py:140
+#: notre_application/templates/partials/panneau_donnees.html:27
+#: notre_application/templates/partials/panneau_donnees.html:37
+#: notre_application/templates/partials/panneau_donnees.html:45
+msgid "Auteur"
+msgstr "Author"
+
+#: notre_application/models.py:170
+msgid "Nom de la voie"
+msgstr "Pathway name"
+
+#: notre_application/models.py:171
+msgid "Importée par"
+msgstr "Imported by"
+
+#: notre_application/models.py:172
+msgid "Arêtes de la voie"
+msgstr "Pathway edges"
+
+#: notre_application/services/analyse/csv_io.py:39
+msgid "Le fichier doit avoir l’extension .csv."
+msgstr "The file must have a .csv extension."
+
+#: notre_application/services/analyse/csv_io.py:41
+msgid "Le fichier est vide."
+msgstr "The file is empty."
+
+#: notre_application/services/analyse/csv_io.py:43
+#, python-format
+msgid "Le fichier dépasse %d Mo."
+msgstr "The file exceeds %d MB."
+
+#: notre_application/services/analyse/csv_io.py:45
+msgid "Ce fichier ne semble pas être un fichier texte CSV."
+msgstr "This file does not appear to be a text CSV file."
+
+#: notre_application/services/analyse/csv_io.py:49
+msgid ""
+"Le fichier doit contenir une ligne d’en-tête et au moins une ligne de "
+"données."
+msgstr "The file must contain a header row and at least one data row."
+
+#: notre_application/services/analyse/csv_io.py:51
+#, python-format
+msgid ""
+"Le fichier doit avoir au moins %d colonnes (séparées par ; , ou une "
+"tabulation)."
+msgstr "The file must have at least %d columns (separated by ; , or a tab)."
+
+#: notre_application/services/analyse/demo.py:35
+msgid "Jeu de données synthétiques chargé par défaut pour le graphe 2D/3D."
+msgstr "Synthetic dataset loaded by default for the 2D/3D network."
+
+#: notre_application/services/analyse/statistiques.py:79
+#, python-format
+msgid ""
+"Le fichier de métadonnées doit contenir les colonnes '%(sample)s' et "
+"'%(cond)s'."
+msgstr ""
+"The metadata file must contain the '%(sample)s' and '%(cond)s' columns."
+
+#: notre_application/services/analyse/statistiques.py:94
+msgid "Au moins deux conditions distinctes sont requises dans les métadonnées."
+msgstr "At least two distinct conditions are required in the metadata."
+
+#: notre_application/services/analyse/statistiques.py:110
+#, python-format
+msgid "Échantillons absents de la matrice : %s"
+msgstr "Samples missing from the matrix: %s"
+
+#: notre_application/services/figures.py:80
+msgid ""
+"Moins de 2 métabolites de cette voie sont mesurés dans ce jeu de données : "
+"heatmap impossible."
+msgstr ""
+"Fewer than 2 metabolites from this pathway are measured in this dataset: "
+"heatmap impossible."
+
+#: notre_application/services/figures.py:82
+msgid "Pas assez de métabolites mesurés pour tracer une heatmap."
+msgstr "Not enough measured metabolites to plot a heatmap."
+
+#: notre_application/services/reseau/curation.py:27
+msgid "Action de curation invalide."
+msgstr "Invalid curation action."
+
+#: notre_application/services/reseau/curation.py:40
+msgid ""
+"Veuillez indiquer deux identifiants de nœuds distincts (source et cible)."
+msgstr "Please provide two distinct node IDs (source and target)."
+
+#: notre_application/services/reseau/curation.py:43
+msgid "Ce lien existe déjà dans le calque de curation."
+msgstr "This link already exists in the curation overlay."
+
+#: notre_application/services/reseau/curation.py:45
+msgid "Un identifiant d'élément est requis."
+msgstr "An element ID is required."
+
+#: notre_application/services/reseau/curation.py:47
+msgid "Un métabolite curé avec cet identifiant existe déjà."
+msgstr "A curated metabolite with this ID already exists."
+
+#: notre_application/services/reseau/curation.py:50
+msgid "Indiquez un nouveau nom ou une note d'annotation."
+msgstr "Please provide a new name or an annotation note."
+
+#: notre_application/services/reseau/curation.py:64
+msgid "Voie"
+msgstr "Pathway"
+
+#: notre_application/services/reseau/custom_pathways.py:36
+msgid "En-tête CSV introuvable."
+msgstr "CSV header not found."
+
+#: notre_application/services/reseau/custom_pathways.py:42
+msgid "Le CSV doit contenir les colonnes 'source_id' et 'target_id'."
+msgstr "The CSV must contain 'source_id' and 'target_id' columns."
+
+#: notre_application/services/reseau/custom_pathways.py:66
+msgid "Aucune liaison valide (source_id ≠ target_id) trouvée dans le CSV."
+msgstr "No valid edge (source_id ≠ target_id) found in the CSV."
+
+#: notre_application/services/reseau/stoichiometry.py:93
+msgid "ID KEGG"
+msgstr "KEGG ID"
+
+#: notre_application/services/reseau/stoichiometry.py:93
+msgid "Métabolite"
+msgstr "Metabolite"
+
+#: notre_application/services/reseau/stoichiometry.py:93
+msgid "Statut (interne/externe)"
+msgstr "Status (internal/external)"
+
+#: notre_application/services/reseau/stoichiometry.py:100
+msgid "interne"
+msgstr "internal"
+
+#: notre_application/services/reseau/stoichiometry.py:102
+msgid "externe (entrée)"
+msgstr "external (input)"
+
+#: notre_application/services/reseau/stoichiometry.py:104
+msgid "externe (sortie)"
+msgstr "external (output)"
+
+#: notre_application/templates/accueil.html:3
+msgid "Accueil : Tardigrade Biological Mapping"
+msgstr "Home : Tardigrade Biological Mapping"
+
+#: notre_application/templates/accueil.html:14
+msgid "La métabolomique du <span>tardigrade</span>"
+msgstr "<span>Tardigrade</span> Metabolomics"
+
+#: notre_application/templates/accueil.html:15
+msgid ""
+"Suivez vos analyses de métabolomique, comparez deux conditions biologiques "
+"et explorez les voies métaboliques interactives en 2D et en 3D."
+msgstr ""
+"Track your metabolomics analyses, compare two biological conditions, and "
+"explore interactive metabolic pathways in 2D and 3D."
+
+#: notre_application/templates/accueil.html:19
+msgid "Explorer le tardigrade en 3D"
+msgstr "Explore the tardigrade in 3D"
+
+#: notre_application/templates/accueil.html:22
+msgid "Voir les fonctionnalités"
+msgstr "View features"
+
+#: notre_application/templates/accueil.html:34
+msgid "Fonctionnalités du logiciel"
+msgstr "Software features"
+
+#: notre_application/templates/accueil.html:37
+#: notre_application/templates/base.html:61
+msgid "Fonctionnalités"
+msgstr "Features"
+
+#: notre_application/templates/accueil.html:38
+msgid "Tout pour analyser et explorer vos données métabolomiques"
+msgstr "Everything you need to analyze and explore your metabolomics data"
+
+#: notre_application/templates/accueil.html:39
+msgid ""
+"De l’import de vos tableaux CSV jusqu’à l’exploration interactive du "
+"métabolisme du tardigrade."
+msgstr ""
+"From importing your CSV tables to interactive exploration of tardigrade "
+"metabolism."
+
+#: notre_application/templates/accueil.html:48
+msgid "Statistiques"
+msgstr "Statistics"
+
+#: notre_application/templates/accueil.html:50
+msgid "Volcano plot et heatmap"
+msgstr "Volcano plot and heatmap"
+
+#: notre_application/templates/accueil.html:51
+msgid ""
+"Identifiez en un coup d’œil les métabolites clés entre deux conditions, avec "
+"correction statistique FDR (Benjamini-Hochberg) et clustering hiérarchique."
+msgstr ""
+"Identify key metabolites between two conditions at a glance, with FDR "
+"statistical correction (Benjamini-Hochberg) and hierarchical clustering."
+
+#: notre_application/templates/accueil.html:59
+msgid "Graphes KEGG"
+msgstr "KEGG Graphs"
+
+#: notre_application/templates/accueil.html:61
+msgid "Réseau métabolique 2D et 3D"
+msgstr "2D and 3D metabolic network"
+
+#: notre_application/templates/accueil.html:62
+msgid ""
+"Projetez vos mesures directement sur le réseau KEGG du tardigrade, isolez "
+"les nœuds centraux, filtrez les cofacteurs et exportez vos graphes."
+msgstr ""
+"Project your measurements directly onto the tardigrade KEGG network, isolate "
+"central nodes, filter cofactors, and export your graphs."
+
+#: notre_application/templates/accueil.html:70
+msgid "Traçabilité"
+msgstr "Traceability"
+
+#: notre_application/templates/accueil.html:72
+msgid "Voies métaboliques et suivi"
+msgstr "Metabolic pathways and tracking"
+
+#: notre_application/templates/accueil.html:73
+msgid ""
+"Ciblez chaque voie biologique sur l’ensemble de vos figures et conservez un "
+"journal complet de vos opérations, filtrable et exportable en CSV."
+msgstr ""
+"Target each biological pathway across all your figures and keep a complete "
+"log of your operations, filterable and exportable to CSV."
+
+#: notre_application/templates/accueil.html:81
+msgid "Niveau de zoom"
+msgstr "Zoom level"
+
+#: notre_application/templates/accueil.html:82
+msgid "Organisme"
+msgstr "Organism"
+
+#: notre_application/templates/accueil.html:83
+msgid "Cellules"
+msgstr "Cells"
+
+#: notre_application/templates/accueil.html:84
+msgid "Voies métaboliques"
+msgstr "Metabolic pathways"
+
+#: notre_application/templates/accueil.html:86
+msgid "Quitter l’exploration"
+msgstr "Exit exploration"
+
+#: notre_application/templates/accueil.html:92
+msgid "Faites glisser pour faire tourner la vue."
+msgstr "Drag to rotate the view."
+
+#: notre_application/templates/base.html:30
+msgid "Navigation principale"
+msgstr "Main navigation"
+
+#: notre_application/templates/base.html:33
+#: notre_application/templates/base.html:60
+msgid "Accueil"
+msgstr "Home"
+
+#: notre_application/templates/base.html:37
+#: notre_application/templates/base.html:62
+msgid "Suivi"
+msgstr "Tracking"
+
+#: notre_application/templates/base.html:42
+msgid "Choisir la langue"
+msgstr "Choose language"
+
+#: notre_application/templates/base.html:58
+msgid "Exploration métabolomique KEGG"
+msgstr "KEGG metabolomics exploration"
+
+#: notre_application/templates/fonctionnalites.html:3
+msgid "Fonctionnalités : Tardigrade Biological Mapping"
+msgstr "Features : Tardigrade Biological Mapping"
+
+#: notre_application/templates/fonctionnalites.html:21
+msgid "Chercher un métabolite"
+msgstr "Search for a metabolite"
+
+#: notre_application/templates/fonctionnalites.html:22
+msgid "Chercher un métabolite (nom ou C00031)"
+msgstr "Search for a metabolite (name or C00031)"
+
+#: notre_application/templates/fonctionnalites.html:28
+msgid "Réseau 3D des métabolites : glisser pour tourner, molette pour zoomer"
+msgstr "3D metabolite network: drag to rotate, scroll to zoom"
+
+#: notre_application/templates/fonctionnalites.html:30
+msgid "Chargement du réseau…"
+msgstr "Loading network…"
+
+#: notre_application/templates/fonctionnalites.html:31
+msgid ""
+"Glisser : tourner · Molette : zoom · Maj + glisser : déplacer · Clic : "
+"détails"
+msgstr "Drag: rotate · Scroll: zoom · Shift + drag: pan · Click: details"
+
+#: notre_application/templates/fonctionnalites.html:36
+msgid "Retour au réseau"
+msgstr "Back to network"
+
+#: notre_application/templates/fonctionnalites.html:38
+msgid "Figure"
+msgstr "Figure"
+
+#: notre_application/templates/partials/panneau_donnees.html:3
+#: notre_application/templates/partials/panneau_donnees.html:6
+msgid "Données"
+msgstr "Data"
+
+#: notre_application/templates/partials/panneau_donnees.html:5
+msgid "Jeux & Inspecteur"
+msgstr "Datasets & Inspector"
+
+#: notre_application/templates/partials/panneau_donnees.html:12
+msgid "Inspecteur d'élément"
+msgstr "Element inspector"
+
+#: notre_application/templates/partials/panneau_donnees.html:13
+msgid ""
+"Cliquez sur un métabolite, une réaction ou une arête pour afficher ses "
+"mesures et annotations KEGG."
+msgstr ""
+"Click on a metabolite, reaction, or edge to view its measurements and KEGG "
+"annotations."
+
+#: notre_application/templates/partials/panneau_donnees.html:17
+msgid "Annoter / modifier le squelette KEGG"
+msgstr "Annotate / edit KEGG backbone"
+
+#: notre_application/templates/partials/panneau_donnees.html:22
+msgid "ID (ex. C_CUSTOM_1)"
+msgstr "ID (e.g. C_CUSTOM_1)"
+
+#: notre_application/templates/partials/panneau_donnees.html:23
+msgid "Nom lisible"
+msgstr "Readable name"
+
+#: notre_application/templates/partials/panneau_donnees.html:24
+msgid "Lier aux nœuds de la voie (Ctrl/Cmd + clic)"
+msgstr "Link to pathway nodes (Ctrl/Cmd + click)"
+
+#: notre_application/templates/partials/panneau_donnees.html:26
+#: notre_application/templates/partials/panneau_donnees.html:36
+msgid "Note / référence (PMID)"
+msgstr "Note / reference (PMID)"
+
+#: notre_application/templates/partials/panneau_donnees.html:28
+msgid "Ajouter le métabolite"
+msgstr "Add metabolite"
+
+#: notre_application/templates/partials/panneau_donnees.html:31
+msgid "Ajouter un lien / réaction"
+msgstr "Add a link / reaction"
+
+#: notre_application/templates/partials/panneau_donnees.html:32
+msgid "ID source (ex. C00031)"
+msgstr "Source ID (e.g. C00031)"
+
+#: notre_application/templates/partials/panneau_donnees.html:33
+msgid "ID cible (ex. C01083)"
+msgstr "Target ID (e.g. C01083)"
+
+#: notre_application/templates/partials/panneau_donnees.html:35
+msgid "Nom réaction / enzyme"
+msgstr "Reaction / enzyme name"
+
+#: notre_application/templates/partials/panneau_donnees.html:38
+msgid "Ajouter le lien"
+msgstr "Add link"
+
+#: notre_application/templates/partials/panneau_donnees.html:41
+msgid "Importer une voie personnalisée (CSV)"
+msgstr "Import a custom pathway (CSV)"
+
+#: notre_application/templates/partials/panneau_donnees.html:42
+msgid "Nom de la voie (ex. Cryptobiose)"
+msgstr "Pathway name (e.g. Cryptobiosis)"
+
+#: notre_application/templates/partials/panneau_donnees.html:44
+msgid ""
+"Colonnes : source_id, target_id (facultatif : source_name, target_name, "
+"reaction, reversible)"
+msgstr ""
+"Columns: source_id, target_id (optional: source_name, target_name, reaction, "
+"reversible)"
+
+#: notre_application/templates/partials/panneau_donnees.html:46
+msgid "Importer la voie"
+msgstr "Import pathway"
+
+#: notre_application/templates/partials/panneau_donnees.html:50
+msgid "Voies personnalisées importées"
+msgstr "Imported custom pathways"
+
+#: notre_application/templates/partials/panneau_donnees.html:54
+msgid "Curations actives (calque)"
+msgstr "Active curations (overlay)"
+
+#: notre_application/templates/partials/panneau_donnees.html:68
+msgid "Afficher"
+msgstr "Show"
+
+#: notre_application/templates/partials/panneau_donnees.html:73
+msgid "Fichier"
+msgstr "File"
+
+#: notre_application/templates/partials/panneau_donnees.html:73
+#, python-format
+msgid "%(lignes)s lignes, %(colonnes)s colonnes"
+msgstr "%(lignes)s rows, %(colonnes)s columns"
+
+#: notre_application/templates/partials/panneau_donnees.html:74
+msgid "Supprimer ce jeu de données et ses fichiers ?"
+msgstr "Delete this dataset and its files?"
+
+#: notre_application/templates/partials/panneau_donnees.html:76
+msgid "Supprimer ce jeu"
+msgstr "Delete this dataset"
+
+#: notre_application/templates/partials/panneau_donnees.html:79
+msgid ""
+"Aucun jeu de données. Importez deux fichiers CSV pour comparer deux "
+"conditions (par exemple actif et dormance)."
+msgstr ""
+"No dataset. Import two CSV files to compare two conditions (e.g., active and "
+"dormancy)."
+
+#: notre_application/templates/partials/panneau_donnees.html:83
+msgid "Importer des fichiers CSV"
+msgstr "Import CSV files"
+
+#: notre_application/templates/partials/panneau_donnees.html:88
+msgid "Importer et analyser"
+msgstr "Import and analyze"
+
+#: notre_application/templates/partials/panneau_donnees.html:93
+msgid "Métabolite sélectionné"
+msgstr "Selected metabolite"
+
+#: notre_application/templates/partials/panneau_donnees.html:94
+msgid "Cliquez sur un point du réseau."
+msgstr "Click on a point in the network."
+
+#: notre_application/templates/partials/panneau_donnees.html:98
+msgid "Les plus connectés"
+msgstr "Most connected"
+
+#: notre_application/templates/partials/panneau_gauche.html:3
+msgid "Analyses"
+msgstr "Analyses"
+
+#: notre_application/templates/partials/panneau_gauche.html:6
+msgid "Réseau métabolique"
+msgstr "Metabolic network"
+
+#: notre_application/templates/partials/panneau_gauche.html:7
+msgid "Métabolites KEGG de <em>Paramacrobiotus metropolitanus</em>."
+msgstr "KEGG metabolites of <em>Paramacrobiotus metropolitanus</em>."
+
+#: notre_application/templates/partials/panneau_gauche.html:10
+msgid "Figure affichée"
+msgstr "Displayed figure"
+
+#: notre_application/templates/partials/panneau_gauche.html:13
+msgid "Réseau 3D"
+msgstr "3D Network"
+
+#: notre_application/templates/partials/panneau_gauche.html:17
+msgid "Réseau 2D"
+msgstr "2D Network"
+
+#: notre_application/templates/partials/panneau_gauche.html:21
+msgid "Volcano plot"
+msgstr "Volcano plot"
+
+#: notre_application/templates/partials/panneau_gauche.html:25
+msgid "Heatmap"
+msgstr "Heatmap"
+
+#: notre_application/templates/partials/panneau_gauche.html:30
+msgid "Condition étudiée"
+msgstr "Studied condition"
+
+#: notre_application/templates/partials/panneau_gauche.html:31
+msgid "Condition de référence"
+msgstr "Reference condition"
+
+#: notre_application/templates/partials/panneau_gauche.html:32
+msgid "Condition comparée"
+msgstr "Compared condition"
+
+#: notre_application/templates/partials/panneau_gauche.html:33
+msgid "Comparaison des deux"
+msgstr "Comparison of both"
+
+#: notre_application/templates/partials/panneau_gauche.html:35
+msgid "Importez ou chargez un jeu de données pour comparer deux conditions."
+msgstr "Import or load a dataset to compare two conditions."
+
+#: notre_application/templates/partials/panneau_gauche.html:39
+msgid "Affichage"
+msgstr "Display"
+
+#: notre_application/templates/partials/panneau_gauche.html:40
+msgid "Voie métabolique"
+msgstr "Metabolic pathway"
+
+#: notre_application/templates/partials/panneau_gauche.html:41
+msgid "Toutes les voies"
+msgstr "All pathways"
+
+#: notre_application/templates/partials/panneau_gauche.html:42
+msgid "Fusionner avec une 2e voie"
+msgstr "Merge with a 2nd pathway"
+
+#: notre_application/templates/partials/panneau_gauche.html:43
+msgid "Aucune"
+msgstr "None"
+
+#: notre_application/templates/partials/panneau_gauche.html:46
+msgid "Ajouter les réactions (enzymes)"
+msgstr "Add reactions (enzymes)"
+
+#: notre_application/templates/partials/panneau_gauche.html:47
+msgid "Masquer ce qui n’est pas concerné"
+msgstr "Hide unrelated items"
+
+#: notre_application/templates/partials/panneau_gauche.html:48
+msgid "Rotation automatique"
+msgstr "Auto-rotate"
+
+#: notre_application/templates/partials/panneau_gauche.html:49
+msgid "Recentrer la vue"
+msgstr "Recenter view"
+
+#: notre_application/templates/partials/panneau_gauche.html:54
+msgid "Mode du graphe"
+msgstr "Graph mode"
+
+#: notre_application/templates/partials/panneau_gauche.html:56
+msgid "Biparti (Métabolites + Réactions)"
+msgstr "Bipartite (Metabolites + Reactions)"
+
+#: notre_application/templates/partials/panneau_gauche.html:57
+msgid "Monoparti (Métabolites seuls)"
+msgstr "Monopartite (Metabolites only)"
+
+#: notre_application/templates/partials/panneau_gauche.html:59
+msgid "Disposition"
+msgstr "Layout"
+
+#: notre_application/templates/partials/panneau_gauche.html:61
+msgid "Coordonnées KEGG (par voie)"
+msgstr "KEGG coordinates (by pathway)"
+
+#: notre_application/templates/partials/panneau_gauche.html:62
+msgid "Force (CoSE)"
+msgstr "Force (CoSE)"
+
+#: notre_application/templates/partials/panneau_gauche.html:63
+msgid "Concentrique (Centralité)"
+msgstr "Concentric (Centrality)"
+
+#: notre_application/templates/partials/panneau_gauche.html:64
+msgid "Hiérarchique"
+msgstr "Hierarchical"
+
+#: notre_application/templates/partials/panneau_gauche.html:66
+msgid "Couleur"
+msgstr "Color"
+
+#: notre_application/templates/partials/panneau_gauche.html:68
+msgid "Log2 Fold Change (Bleu / Rouge)"
+msgstr "Log2 Fold Change (Blue / Red)"
+
+#: notre_application/templates/partials/panneau_gauche.html:69
+msgid "Abondance moyenne"
+msgstr "Mean abundance"
+
+#: notre_application/templates/partials/panneau_gauche.html:70
+msgid "Mesuré vs Inféré (KEGG)"
+msgstr "Measured vs Inferred (KEGG)"
+
+#: notre_application/templates/partials/panneau_gauche.html:71
+msgid "Centralité NetworkX (Hubs)"
+msgstr "NetworkX Centrality (Hubs)"
+
+#: notre_application/templates/partials/panneau_gauche.html:73
+msgid "Taille"
+msgstr "Size"
+
+#: notre_application/templates/partials/panneau_gauche.html:75
+msgid "Proportionnelle à |Log2FC|"
+msgstr "Proportional to |Log2FC|"
+
+#: notre_application/templates/partials/panneau_gauche.html:76
+msgid "Proportionnelle à l'abondance"
+msgstr "Proportional to abundance"
+
+#: notre_application/templates/partials/panneau_gauche.html:77
+msgid "Proportionnelle au degré"
+msgstr "Proportional to degree"
+
+#: notre_application/templates/partials/panneau_gauche.html:78
+msgid "Fixe"
+msgstr "Fixed"
+
+#: notre_application/templates/partials/panneau_gauche.html:80
+msgid "Masquer cofacteurs"
+msgstr "Hide cofactors"
+
+#: notre_application/templates/partials/panneau_gauche.html:81
+msgid "pmeo uniquement"
+msgstr "pmeo only"
+
+#: notre_application/templates/partials/panneau_gauche.html:86
+msgid "Légende"
+msgstr "Legend"
+
+#: notre_application/templates/partials/reseau_2d.html:10
+msgid "Réseau métabolique 2D"
+msgstr "2D metabolic network"
+
+#: notre_application/templates/partials/reseau_2d.html:11
+msgid "Retour au réseau 3D"
+msgstr "Back to 3D network"
+
+#: notre_application/templates/partials/reseau_2d.html:18
+msgid "Recherche"
+msgstr "Search"
+
+#: notre_application/templates/partials/reseau_2d.html:22
+msgid "Recentrer"
+msgstr "Recenter"
+
+#: notre_application/templates/partials/reseau_2d.html:26
+msgid "Exporter"
+msgstr "Export"
+
+#: notre_application/templates/partials/reseau_2d.html:29
+msgid "Export PNG"
+msgstr "Export PNG"
+
+#: notre_application/templates/partials/reseau_2d.html:30
+msgid "Export JSON"
+msgstr "Export JSON"
+
+#: notre_application/templates/partials/reseau_2d.html:31
+msgid "Matrice stœchiométrique"
+msgstr "Stoichiometry matrix"
+
+#: notre_application/templates/partials/reseau_2d.html:38
+msgid "Analyse de flux : chemin métabolique & knock-out"
+msgstr "Flux analysis: metabolic path & knock-out"
+
+#: notre_application/templates/partials/reseau_2d.html:40
+msgid "Départ (ex. C00031)"
+msgstr "Start (e.g. C00031)"
+
+#: notre_application/templates/partials/reseau_2d.html:42
+msgid "Arrivée (ex. C01083)"
+msgstr "Target (e.g. C01083)"
+
+#: notre_application/templates/partials/reseau_2d.html:43
+msgid "Chercher un chemin"
+msgstr "Find path"
+
+#: notre_application/templates/partials/reseau_2d.html:44
+msgid "Effacer"
+msgstr "Clear"
+
+#: notre_application/templates/partials/reseau_2d.html:45
+msgid "Réinitialiser KO"
+msgstr "Reset KO"
+
+#: notre_application/templates/partials/reseau_2d.html:48
+msgid "Knock-outs actifs :"
+msgstr "Active knock-outs:"
+
+#: notre_application/templates/partials/reseau_2d.html:51
+msgid "Ouvrez cet onglet pour charger le réseau métabolique KEGG."
+msgstr "Open this tab to load the KEGG metabolic network."
+
+#: notre_application/templates/suivi.html:3
+msgid "Suivi : Tardigrade Biological Mapping"
+msgstr "Tracking : Tardigrade Biological Mapping"
+
+#: notre_application/templates/suivi.html:12
+msgid "Cahier de laboratoire"
+msgstr "Lab notebook"
+
+#: notre_application/templates/suivi.html:13
+msgid "Suivi & traçabilité"
+msgstr "Tracking & traceability"
+
+#: notre_application/templates/suivi.html:14
+msgid ""
+"Consignez chaque étape d’importation, de prétraitement ou d’interprétation "
+"pour garantir la reproductibilité de vos analyses."
+msgstr ""
+"Record every import, preprocessing, or interpretation step to ensure the "
+"reproducibility of your analyses."
+
+#: notre_application/templates/suivi.html:18
+msgid "Exporter en CSV"
+msgstr "Export to CSV"
+
+#: notre_application/templates/suivi.html:26
+msgid "Modifier l'opération"
+msgstr "Edit operation"
+
+#: notre_application/templates/suivi.html:27
+msgid ""
+"Corrigez ou complétez les informations de cette entrée (sa date initiale est "
+"conservée)."
+msgstr ""
+"Update or complete the details of this entry (its original timestamp is "
+"preserved)."
+
+#: notre_application/templates/suivi.html:29
+msgid "Ajouter une opération"
+msgstr "Add an operation"
+
+#: notre_application/templates/suivi.html:30
+msgid "Documentez vos paramètres, observations et jeux de données associés."
+msgstr "Document your parameters, observations, and associated datasets."
+
+#: notre_application/templates/suivi.html:40
+msgid "Enregistrer les modifications"
+msgstr "Save changes"
+
+#: notre_application/templates/suivi.html:40
+msgid "Ajouter au suivi"
+msgstr "Add to tracking"
+
+#: notre_application/templates/suivi.html:43
+msgid "Annuler"
+msgstr "Cancel"
+
+#: notre_application/templates/suivi.html:52
+msgid "Journal des opérations"
+msgstr "Operation log"
+
+#: notre_application/templates/suivi.html:53
+#, python-format
+msgid "%(counter)s entrée"
+msgid_plural "%(counter)s entrées"
+msgstr[0] "%(counter)s entry"
+msgstr[1] "%(counter)s entries"
+
+#: notre_application/templates/suivi.html:57
+msgid "Filtrer par type d’opération"
+msgstr "Filter by operation type"
+
+#: notre_application/templates/suivi.html:58
+msgid "Toutes"
+msgstr "All"
+
+#: notre_application/templates/suivi.html:73
+msgid "Modifier"
+msgstr "Edit"
+
+#: notre_application/templates/suivi.html:74
+msgid "Supprimer cette opération du suivi ?"
+msgstr "Delete this operation from the log?"
+
+#: notre_application/templates/suivi.html:77
+msgid "Supprimer"
+msgstr "Delete"
+
+#: notre_application/templates/suivi.html:105
+msgid "Aucune opération enregistrée pour ce filtre."
+msgstr "No operation recorded for this filter."
+
+#: notre_application/views/api.py:26
+#, python-format
+msgid "Données inutilisables : %s"
+msgstr "Unusable data: %s"
+
+#: notre_application/views/curation.py:33
+msgid "Corps JSON invalide."
+msgstr "Invalid JSON body."
+
+#: notre_application/views/curation.py:49
+#, python-format
+msgid "Curation annulée : %s"
+msgstr "Curation undone: %s"
+
+#: notre_application/views/curation.py:70
+msgid "Veuillez indiquer un nom pour la voie métabolique."
+msgstr "Please provide a name for the metabolic pathway."
+
+#: notre_application/views/curation.py:72
+msgid "Veuillez sélectionner un fichier CSV."
+msgstr "Please select a CSV file."
+
+#: notre_application/views/curation.py:84
+#, python-format
+msgid "Voie personnalisée importée : %s"
+msgstr "Custom pathway imported: %s"
+
+#: notre_application/views/curation.py:85
+#, python-format
+msgid "%(n)s liaisons (fichier %(fichier)s)."
+msgstr "%(n)s links (file %(fichier)s)."
+
+#: notre_application/views/curation.py:97
+#, python-format
+msgid "Voie personnalisée supprimée : %s"
+msgstr "Custom pathway deleted: %s"
+
+#: notre_application/views/pages.py:42
+#, python-format
+msgid "Analyse impossible : %s"
+msgstr "Analysis failed: %s"
+
+#: notre_application/views/pages.py:47
+#, python-format
+msgid "Fichiers importés : %s"
+msgstr "Imported files: %s"
+
+#: notre_application/views/pages.py:48
+#, python-format
+msgid "%(lignes)s lignes, %(colonnes)s colonnes (fichier %(fichier)s)."
+msgstr "%(lignes)s rows, %(colonnes)s columns (file %(fichier)s)."
+
+#: notre_application/views/pages.py:56
+#, python-format
+msgid "Comparaison des conditions : %s"
+msgstr "Condition comparison: %s"
+
+#: notre_application/views/pages.py:57
+#, python-format
+msgid ""
+"%(total)s métabolites comparés, %(signif)s significatifs (p < 0,05 et |"
+"log2FC| > 1)."
+msgstr ""
+"%(total)s metabolites compared, %(signif)s significant (p < 0.05 and |"
+"log2FC| > 1)."
+
+#: notre_application/views/pages.py:62
+msgid "Fichiers importés et analysés."
+msgstr "Files imported and analyzed."
+
+#: notre_application/views/pages.py:83
+#, python-format
+msgid "Jeu de données supprimé : %s"
+msgstr "Dataset deleted: %s"
+
+#: notre_application/views/pages.py:84
+#, python-format
+msgid "« %s » a été supprimé."
+msgstr "\"%s\" has been deleted."
+
+#: notre_application/views/suivi.py:44
+msgid "Opération modifiée."
+msgstr "Operation updated."
+
+#: notre_application/views/suivi.py:44
+msgid "Opération ajoutée au suivi."
+msgstr "Operation added to the log."
+
+#: notre_application/views/suivi.py:72
+msgid "Opération supprimée du suivi."
+msgstr "Operation deleted from the log."
+
+#: notre_application/views/suivi.py:82
+msgid "Date"
+msgstr "Date"
+
+#: notre_application/views/suivi.py:82
+msgid "Détails"
+msgstr "Details"
+
+msgid "Comparer plusieurs conditions"
+msgstr "Compare multiple conditions"
+
+msgid "Aucune condition disponible dans ce jeu de données."
+msgstr "No condition available in this dataset."
+
+msgid "Jeu de données synthétiques par défaut : hydraté (référence) face aux 4 cryptobioses (anhydrobiose, cryobiose, osmobiose, anoxybiose)."
+msgstr "Default synthetic dataset: hydrated (reference) versus the 4 cryptobioses (anhydrobiosis, cryobiosis, osmobiosis, anoxybiosis)."

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% trans "Accueil : Tardigrade Biological Mapping" %}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/accueil.css' %}">
+{% endblock %}
+{% block classe_corps %}page-accueil{% endblock %}
+{% block fond %}<canvas id="fond-3d" aria-hidden="true"></canvas>{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-interieur">
+    <div class="hero-texte">
+      <h1>{% blocktrans %}La métabolomique du <span>tardigrade</span>{% endblocktrans %}</h1>
+      <p class="intro">{% trans "Suivez vos analyses de métabolomique, comparez deux conditions biologiques et explorez les voies métaboliques interactives en 2D et en 3D." %}</p>
+      <div class="actions">
+        <button type="button" class="btn" id="ouvrir-3d">
+          <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#ico-cube"/></svg>
+          <span>{% trans "Explorer le tardigrade en 3D" %}</span>
+        </button>
+        <a class="btn btn-secondaire" href="{% url 'notre_application:fonctionnalites' %}">
+          <span>{% trans "Voir les fonctionnalités" %}</span>
+          <svg class="ico" width="17" height="17" aria-hidden="true"><use href="#ico-fleche"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visuel">
+      <div class="tardigrade-cadre" id="cadre-3d" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-fonctions" id="fonctions" aria-label="{% trans 'Fonctionnalités du logiciel' %}">
+  <div class="section-conteneur">
+    <div class="section-fonctions-tete">
+      <span class="fonction-etiquette">{% trans "Fonctionnalités" %}</span>
+      <h2>{% trans "Tout pour analyser et explorer vos données métabolomiques" %}</h2>
+      <p>{% trans "De l’import de vos tableaux CSV jusqu’à l’exploration interactive du métabolisme du tardigrade." %}</p>
+    </div>
+
+    <div class="fonctions">
+      <article class="fonction-carte">
+        <div class="fonction-carte-haut">
+          <div class="fonction-icone" aria-hidden="true">
+            <svg class="ico" width="22" height="22"><use href="#ico-volcano"/></svg>
+          </div>
+          <span class="pill carte-tag">{% trans "Statistiques" %}</span>
+        </div>
+        <h3>{% trans "Volcano plot et heatmap" %}</h3>
+        <p>{% trans "Identifiez en un coup d’œil les métabolites clés entre deux conditions, avec correction statistique FDR (Benjamini-Hochberg) et clustering hiérarchique." %}</p>
+      </article>
+
+      <article class="fonction-carte">
+        <div class="fonction-carte-haut">
+          <div class="fonction-icone" aria-hidden="true">
+            <svg class="ico" width="22" height="22"><use href="#ico-graphe"/></svg>
+          </div>
+          <span class="pill carte-tag">{% trans "Graphes KEGG" %}</span>
+        </div>
+        <h3>{% trans "Réseau métabolique 2D et 3D" %}</h3>
+        <p>{% trans "Projetez vos mesures directement sur le réseau KEGG du tardigrade, isolez les nœuds centraux, filtrez les cofacteurs et exportez vos graphes." %}</p>
+      </article>
+
+      <article class="fonction-carte">
+        <div class="fonction-carte-haut">
+          <div class="fonction-icone" aria-hidden="true">
+            <svg class="ico" width="22" height="22"><use href="#ico-couches"/></svg>
+          </div>
+          <span class="pill carte-tag">{% trans "Traçabilité" %}</span>
+        </div>
+        <h3>{% trans "Voies métaboliques et suivi" %}</h3>
+        <p>{% trans "Ciblez chaque voie biologique sur l’ensemble de vos figures et conservez un journal complet de vos opérations, filtrable et exportable en CSV." %}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="panneau-3d" id="panneau-3d" hidden>
+  <div class="panneau-3d-tete">
+    <div class="niveaux" role="group" aria-label="{% trans 'Niveau de zoom' %}">
+      <button type="button" data-niveau="0" aria-pressed="true">{% trans "Organisme" %}</button>
+      <button type="button" data-niveau="1" aria-pressed="false">{% trans "Cellules" %}</button>
+      <button type="button" data-niveau="2" aria-pressed="false">{% trans "Voies métaboliques" %}</button>
+    </div>
+    <button type="button" class="btn btn-secondaire" id="quitter-3d">{% trans "Quitter l’exploration" %}</button>
+  </div>
+  <div class="panneau-3d-info" aria-live="polite">
+    <h2 id="titre-niveau"></h2>
+    <p id="texte-niveau"></p>
+    <ul class="legende-voies" id="legende-voies" hidden></ul>
+    <p class="aide-3d">{% trans "Faites glisser pour faire tourner la vue." %}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module" src="{% static 'javascript/accueil/tardigrade_app.js' %}"></script>
+{% endblock %}

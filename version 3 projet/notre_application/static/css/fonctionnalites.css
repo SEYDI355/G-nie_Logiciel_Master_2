@@ -1,0 +1,237 @@
+/* ===== Page Fonctionnalités : Espace Labo 3D / 2D ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page-labo .contenu { padding: 16px 24px 28px; }
+.page-labo .msg { max-width: none; }
+.labo { display: grid; grid-template-columns: 276px minmax(0, 1fr) 348px; gap: 16px; align-items: start; }
+.labo-gauche, .labo-droite { padding: 18px; margin: 0; }
+.labo-panneau-tete { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.labo-panneau-tete h1 { font-size: 20px; margin: 8px 0 4px; }
+.labo-panneau-tete h2 { font-size: 19px; margin: 8px 0 0; }
+.labo-panneau-tete p { font-size: 13.5px; }
+
+.labo-gauche fieldset, .labo-droite fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  margin: 14px 0 0;
+  padding: 10px 12px 12px;
+}
+.labo-gauche legend { font-size: 13px; font-weight: 700; padding: 0 6px; color: var(--ink); }
+.labo-gauche label, .labo-droite label { display: block; font-size: 13.5px; font-weight: 700; margin: 8px 0 4px; }
+.labo label.ligne { display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 13.5px; margin: 6px 0; cursor: pointer; }
+.labo input[type=checkbox], .labo input[type=radio] { width: auto; accent-color: var(--moss); cursor: pointer; }
+
+.groupe-outils { display: grid; gap: 7px; margin-top: 14px; }
+.outil, .outil-2d {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 12px;
+  min-height: 42px;
+  border-radius: 10px;
+  text-align: left;
+  border: 1.5px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all .16s ease;
+}
+.outil:hover:not(:disabled), .outil-2d:hover:not(:disabled) {
+  border-color: var(--moss);
+  background: var(--moss-tint);
+  color: var(--moss-dark);
+}
+.outil[aria-pressed="true"], .outil-2d[aria-pressed="true"] {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(33, 81, 43, .45);
+}
+.outil:disabled, .outil-2d:disabled, .groupe-conditions:disabled { opacity: .48; cursor: not-allowed; }
+#recentrer { margin-top: 10px; }
+
+.legende-reseau { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.legende-reseau p { margin: 0 0 8px; color: var(--muted); }
+.legende-reseau .pastille { margin-right: 8px; }
+.legende-reseau li { list-style: none; margin: 5px 0; display: flex; align-items: center; }
+.legende-reseau ul { padding: 0; margin: 0; }
+
+.labo-centre { min-width: 0; }
+.barre-reseau { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.recherche-boite { position: relative; flex: 1 1 260px; min-width: 200px; }
+.recherche-icone { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.barre-reseau input[type=search] { padding-left: 36px; box-shadow: var(--shadow-xs); }
+.info-pill {
+  font-size: 13px;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-xs);
+}
+.info-pill:empty { display: none; }
+
+.scene {
+  position: relative;
+  height: calc(100vh - 175px);
+  min-height: 520px;
+  background: radial-gradient(circle at 50% 45%, #162b25 0%, #0f1c19 100%);
+  border: 1px solid rgba(47, 110, 60, .3);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.scene[hidden] { display: none; }
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+.scene canvas.saisi { cursor: grabbing; }
+.etiquettes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.etiquette {
+  position: absolute;
+  transform: translate(-50%, -140%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(15, 28, 25, .88);
+  color: #eaf1ec;
+  border: 1px solid rgba(159, 199, 154, .45);
+}
+.etiquette.choisie { background: #eaf1ec; color: #0f1c19; font-weight: 700; }
+.message-scene {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(15, 28, 25, .75);
+  color: #d6e6dd;
+  font-size: 13.5px;
+}
+.message-scene:empty { display: none; }
+.aide-scene {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(15, 28, 25, .65);
+  font-size: 12px;
+  color: #a8bfb4;
+  pointer-events: none;
+}
+
+.vue-figure {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 520px;
+  box-shadow: var(--shadow-sm);
+}
+.vue-figure[hidden] { display: none; }
+.vue-figure-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.vue-figure-tete h2 { margin: 0; }
+#graphe-plotly { min-height: 480px; }
+
+.labo-droite h2 { font-size: 17px; margin: 18px 0 8px; }
+.resume {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+}
+.resume dt { color: var(--muted); }
+.resume dd { margin: 0; font-weight: 700; font-family: var(--font-mono); font-size: 13px; }
+
+.import {
+  margin: 14px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  padding: 10px 12px;
+}
+.import summary { cursor: pointer; font-weight: 700; font-size: 14px; padding: 4px 0; }
+.zone-depot input[type=file] {
+  width: 100%;
+  padding: 14px 10px;
+  background: #fff;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.zone-depot input[type=file]:hover { border-color: var(--moss); background: #fafdfb; }
+.aide-champ { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+.detail { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 4px; }
+#detail-contenu { font-size: 13.5px; }
+#detail-contenu h3 { margin: 6px 0; font-size: 16.5px; }
+#detail-contenu p { margin: 5px 0; }
+.badge-hausse { background: #faeccd; color: #785008; }
+.badge-baisse { background: #d6eedc; color: #1d5428; }
+.badge-ns { background: var(--surface-badge); color: var(--ink); }
+
+.top-section { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--line); }
+.top-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.top-list li { margin: 0; }
+.lien-noeud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font: inherit;
+  font-size: 13.5px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background-color .14s ease;
+}
+.lien-noeud:hover, .lien-noeud:focus-visible { background: var(--moss-tint); }
+.top-list .val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--moss-dark); }
+
+/* ===== Volcano plot : carte sombre ===== */
+.volcano-sombre { background: #202124; border: 1px solid #3c4043; border-radius: 14px; padding: 14px 10px 6px; }
+select[hidden], label[hidden], div[hidden] { display: none; }
+
+/* ===== Multi-conditions (cryobiose, anhydrobiose, osmobiose, anoxybiose…) ===== */
+.bloc-multi-conds { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.liste-multi-conds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  padding: 4px 0 2px 18px;
+}
+.liste-multi-conds label.ligne { font-size: 12.5px; margin: 2px 0; }
+.table-multi-conds {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.table-multi-conds th, .table-multi-conds td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.table-multi-conds th { color: var(--muted); font-weight: 700; }
+.table-multi-conds .val-num { font-family: var(--font-mono); text-align: right; }
+
+@media (max-width: 1180px) { .labo { grid-template-columns: 1fr; } }

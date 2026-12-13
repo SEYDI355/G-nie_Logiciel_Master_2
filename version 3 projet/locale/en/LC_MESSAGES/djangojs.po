@@ -1,0 +1,647 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 01:13+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: notre_application/static/javascript/accueil/tardigrade_exploration.js:13
+msgid "Organisme"
+msgstr "Organism"
+
+#: notre_application/static/javascript/accueil/tardigrade_exploration.js:13
+msgid ""
+"Un tardigrade entier, avec son enveloppe translucide. On devine déjà les "
+"cellules à l’intérieur."
+msgstr ""
+"A whole tardigrade, with its translucent envelope. You can already make out "
+"the cells inside."
+
+#: notre_application/static/javascript/accueil/tardigrade_exploration.js:14
+msgid "Cellules"
+msgstr "Cells"
+
+#: notre_application/static/javascript/accueil/tardigrade_exploration.js:14
+msgid ""
+"À l’intérieur du corps : les cellules, avec leur noyau. Chacune abrite un "
+"petit réseau de réactions métaboliques."
+msgstr ""
+"Inside the body: the cells, with their nuclei. Each houses a small network "
+"of metabolic reactions."
+
+#: notre_application/static/javascript/accueil/tardigrade_exploration.js:15
+msgid "Voies métaboliques"
+msgstr "Metabolic pathways"
+
+#: notre_application/static/javascript/accueil/tardigrade_exploration.js:15
+msgid ""
+"Zoom dans une cellule. Chaque point est un métabolite, chaque flèche une "
+"réaction, et les particules en mouvement figurent le flux. Schéma "
+"illustratif, pas une mesure."
+msgstr ""
+"Zoom into a cell. Each dot is a metabolite, each arrow a reaction, and "
+"moving particles represent flux. Illustrative diagram, not a measurement."
+
+#: notre_application/static/javascript/accueil/tardigrade_voies.js:24
+msgid "Glycolyse"
+msgstr "Glycolysis"
+
+#: notre_application/static/javascript/accueil/tardigrade_voies.js:27
+msgid "Voie des pentoses phosphates"
+msgstr "Pentose phosphate pathway"
+
+#: notre_application/static/javascript/accueil/tardigrade_voies.js:30
+msgid "Synthèse du tréhalose"
+msgstr "Trehalose synthesis"
+
+#: notre_application/static/javascript/accueil/tardigrade_voies.js:33
+msgid "Cycle de Krebs"
+msgstr "Krebs cycle"
+
+#: notre_application/static/javascript/accueil/tardigrade_voies.js:36
+msgid "Stress oxydatif"
+msgstr "Oxidative stress"
+
+#: notre_application/static/javascript/http.js:28
+msgid "Erreur serveur"
+msgstr "Server error"
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:74
+msgid "Voie coupée par le knock-out !"
+msgstr "Pathway cut by knock-out!"
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:74
+msgid "Aucun chemin alternatif disponible sans les enzymes inactivées."
+msgstr "No alternative route available without the inactivated enzymes."
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:76
+msgid "Aucun chemin orienté trouvé entre ces deux nœuds dans la vue affichée."
+msgstr "No directed path found between these two nodes in the current view."
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:90
+msgid "Route alternative (robuste au KO)"
+msgstr "Alternative route (robust to KO)"
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:91
+msgid "Chemin trouvé"
+msgstr "Path found"
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:91
+msgid "étapes"
+msgstr "steps"
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:112
+msgid "Aucun knock-out simulé."
+msgstr "No simulated knock-out."
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:134
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:144
+msgid "Réactiver cet élément (annuler KO)"
+msgstr "Reactivate element (undo KO)"
+
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:134
+#: notre_application/static/javascript/reseau2d/analyse_flux.js:144
+msgid "Simuler knock-out (perturbation)"
+msgstr "Simulate knock-out (perturbation)"
+
+#: notre_application/static/javascript/reseau2d/app.js:89
+msgid "Chargement du réseau métabolique KEGG et des mesures..."
+msgstr "Loading KEGG metabolic network and measurements..."
+
+#: notre_application/static/javascript/reseau2d/app.js:120
+msgid "Impossible de charger le réseau : "
+msgstr "Unable to load network: "
+
+#: notre_application/static/javascript/reseau2d/curation.js:31
+msgid "Curation enregistrée et tracée dans le suivi."
+msgstr "Curation saved and logged in the tracking journal."
+
+#: notre_application/static/javascript/reseau2d/curation.js:43
+msgid "Curation annulée."
+msgstr "Curation undone."
+
+#: notre_application/static/javascript/reseau2d/curation.js:56
+msgid "Aucune curation active sur le squelette KEGG."
+msgstr "No active curation on the KEGG backbone."
+
+#: notre_application/static/javascript/reseau2d/curation.js:64
+#: notre_application/static/javascript/reseau2d/curation.js:77
+msgid "Annuler"
+msgstr "Undo"
+
+#: notre_application/static/javascript/reseau2d/curation.js:81
+msgid "Nouveau nom (facultatif)"
+msgstr "New name (optional)"
+
+#: notre_application/static/javascript/reseau2d/curation.js:85
+msgid "Curation chercheur"
+msgstr "Researcher curation"
+
+#: notre_application/static/javascript/reseau2d/curation.js:89
+msgid "Note, PMID ou justification…"
+msgstr "Note, PMID or justification…"
+
+#: notre_application/static/javascript/reseau2d/curation.js:90
+msgid "Votre nom (facultatif)"
+msgstr "Your name (optional)"
+
+#: notre_application/static/javascript/reseau2d/curation.js:92
+msgid "Enregistrer"
+msgstr "Save"
+
+#: notre_application/static/javascript/reseau2d/curation.js:93
+msgid "Masquer du graphe"
+msgstr "Hide from graph"
+
+#: notre_application/static/javascript/reseau2d/curation.js:125
+msgid "Élément masqué du graphe (annulable dans « Curations actives »)."
+msgstr "Element hidden from the graph (can be undone in Active curations)."
+
+#: notre_application/static/javascript/reseau2d/custom_pathways.js:41
+msgid "Aucune voie personnalisée importée."
+msgstr "No custom pathway imported."
+
+#: notre_application/static/javascript/reseau2d/custom_pathways.js:46
+msgid "liaisons"
+msgstr "links"
+
+#: notre_application/static/javascript/reseau2d/custom_pathways.js:47
+msgid "Afficher"
+msgstr "Display"
+
+#: notre_application/static/javascript/reseau2d/custom_pathways.js:48
+msgid "Supprimer"
+msgstr "Delete"
+
+#: notre_application/static/javascript/reseau2d/custom_pathways.js:65
+msgid "Voie personnalisée supprimée."
+msgstr "Custom pathway deleted."
+
+#: notre_application/static/javascript/reseau2d/custom_pathways.js:85
+msgid "Voie personnalisée importée et affichée."
+msgstr "Custom pathway imported and displayed."
+
+#: notre_application/static/javascript/reseau2d/graphe.js:131
+msgid "mesuré : "
+msgstr "measured: "
+
+#: notre_application/static/javascript/reseau2d/graphe.js:131
+msgid "inféré KEGG"
+msgstr "KEGG inferred"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:133
+#: notre_application/static/javascript/reseau3d/ui.js:97
+msgid "Métabolite"
+msgstr "Metabolite"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:134
+#: notre_application/static/javascript/reseau2d/graphe.js:160
+msgid "ID KEGG"
+msgstr "KEGG ID"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:135
+msgid "Nom"
+msgstr "Name"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:141
+msgid "Mesures"
+msgstr "Measurements"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:142
+#: notre_application/static/javascript/reseau2d/mapping.js:95
+msgid "Abondance"
+msgstr "Abundance"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:142
+msgid "ctrl"
+msgstr "ctrl"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:145
+msgid "Mapping"
+msgstr "Mapping"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:150
+msgid "Topologie NetworkX"
+msgstr "NetworkX Topology"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:150
+msgid "Degré"
+msgstr "Degree"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:150
+msgid "Intermédiarité"
+msgstr "Betweenness"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:151
+#: notre_application/static/javascript/reseau2d/graphe.js:164
+msgid "Voies KEGG"
+msgstr "KEGG Pathways"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:159
+msgid "Réaction"
+msgstr "Reaction"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:161
+#: notre_application/static/javascript/reseau2d/graphe.js:179
+msgid "Gènes pmeo"
+msgstr "pmeo Genes"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:161
+msgid "Aucun détecté"
+msgstr "None detected"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:163
+#: notre_application/static/javascript/reseau2d/graphe.js:180
+msgid "Réversible"
+msgstr "Reversible"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:163
+#: notre_application/static/javascript/reseau2d/graphe.js:180
+msgid "Oui"
+msgstr "Yes"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:163
+#: notre_application/static/javascript/reseau2d/graphe.js:180
+msgid "Non"
+msgstr "No"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:176
+msgid "Arête"
+msgstr "Edge"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:176
+msgid "projection monopartite"
+msgstr "monopartite projection"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:177
+msgid "Transition"
+msgstr "Transition"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:178
+msgid "Réactions associées"
+msgstr "Associated reactions"
+
+#: notre_application/static/javascript/reseau2d/graphe.js:178
+msgid "Lien direct biparti"
+msgstr "Direct bipartite link"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:95
+#: notre_application/static/javascript/reseau2d/mapping.js:102
+msgid "mesurés"
+msgstr "measured"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:99
+msgid "Inféré KEGG (non mesuré)"
+msgstr "KEGG inferred (unmeasured)"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:106
+msgid "Non mesuré"
+msgstr "Unmeasured"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:107
+msgid "Réaction pmeo"
+msgstr "pmeo Reaction"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:110
+msgid "Centralité NetworkX"
+msgstr "NetworkX Centrality"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:116
+msgid "Métabolite mesuré"
+msgstr "Measured metabolite"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:117
+msgid "Métabolite inféré (KEGG)"
+msgstr "Inferred metabolite (KEGG)"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:118
+msgid "Réaction attestée (KEGG pmeo)"
+msgstr "Confirmed reaction (KEGG pmeo)"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:119
+msgid "Réaction de référence"
+msgstr "Reference reaction"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:126
+msgid "Sous-graphe affiché : "
+msgstr "Displayed subgraph: "
+
+#: notre_application/static/javascript/reseau2d/mapping.js:126
+msgid " métabolites, "
+msgstr " metabolites, "
+
+#: notre_application/static/javascript/reseau2d/mapping.js:126
+msgid " réactions, "
+msgstr " reactions, "
+
+#: notre_application/static/javascript/reseau2d/mapping.js:126
+msgid " arêtes"
+msgstr " edges"
+
+#: notre_application/static/javascript/reseau2d/mapping.js:130
+msgid "Jeu de données ("
+msgstr "Dataset ("
+
+#: notre_application/static/javascript/reseau2d/mapping.js:131
+msgid " mappés KEGG, "
+msgstr " KEGG mapped, "
+
+#: notre_application/static/javascript/reseau2d/mapping.js:132
+msgid " présents dans le réseau pmeo, "
+msgstr " present in pmeo network, "
+
+#: notre_application/static/javascript/reseau2d/mapping.js:133
+msgid "significatifs"
+msgstr "significant"
+
+#: notre_application/static/javascript/reseau2d/panneau_2d.js:25
+msgid ""
+"Comparaison des deux conditions : tous les métabolites mesurés, colorés "
+"selon leur log2FC."
+msgstr ""
+"Comparison of both conditions: all measured metabolites, colored by their "
+"log2FC."
+
+#: notre_application/static/javascript/reseau2d/panneau_2d.js:27
+msgid ""
+" : seuls les métabolites significativement plus abondants dans cette "
+"condition sont colorés."
+msgstr ""
+": only metabolites significantly more abundant in this condition are colored."
+
+#: notre_application/static/javascript/reseau2d/panneau_2d.js:48
+msgid "Cytoscape.js n’a pas pu être chargé (connexion Internet nécessaire)."
+msgstr "Cytoscape.js could not be loaded (Internet connection required)."
+
+#: notre_application/static/javascript/reseau3d/app.js:20
+msgid "Chargement des mesures…"
+msgstr "Loading measurements…"
+
+#: notre_application/static/javascript/reseau3d/app.js:28
+#: notre_application/static/javascript/reseau3d/app.js:29
+msgid "En "
+msgstr "In "
+
+#: notre_application/static/javascript/reseau3d/app.js:28
+msgid " (référence)"
+msgstr " (reference)"
+
+#: notre_application/static/javascript/reseau3d/app.js:30
+msgid ""
+"Les métabolites concernés sont ceux dont l’abondance diffère "
+"significativement (p < 0,05 et |log2FC| > 1)."
+msgstr ""
+"Concerned metabolites are those whose abundance differs significantly (p < "
+"0.05 and |log2FC| > 1)."
+
+#: notre_application/static/javascript/reseau3d/app.js:32
+msgid "Conditions"
+msgstr "Conditions"
+
+#: notre_application/static/javascript/reseau3d/app.js:32
+msgid "Métabolites comparés"
+msgstr "Compared metabolites"
+
+#: notre_application/static/javascript/reseau3d/app.js:32
+msgid "Retrouvés dans le réseau"
+msgstr "Found in network"
+
+#: notre_application/static/javascript/reseau3d/app.js:33
+msgid "Significatifs"
+msgstr "Significant"
+
+#: notre_application/static/javascript/reseau3d/app.js:34
+msgid "Non reconnus"
+msgstr "Unrecognized"
+
+#: notre_application/static/javascript/reseau3d/app.js:38
+msgid "Mesures indisponibles : "
+msgstr "Measurements unavailable: "
+
+#: notre_application/static/javascript/reseau3d/app.js:99
+msgid ""
+"La rotation automatique est désactivée par vos réglages « réduire les "
+"animations »."
+msgstr "Auto-rotation is disabled by your \"reduce motion\" settings."
+
+#: notre_application/static/javascript/reseau3d/app.js:126
+msgid "Le réseau n’a pas pu être chargé : "
+msgstr "The network could not be loaded: "
+
+#: notre_application/static/javascript/reseau3d/figures.js:16
+msgid "Plotly n’a pas pu être chargé (connexion Internet nécessaire)."
+msgstr "Plotly could not be loaded (Internet connection required)."
+
+#: notre_application/static/javascript/reseau3d/figures.js:19
+msgid "Calcul de la figure…"
+msgstr "Computing figure…"
+
+#: notre_application/static/javascript/reseau3d/figures.js:20
+msgid " — voie : "
+msgstr " — pathway: "
+
+#: notre_application/static/javascript/reseau3d/figures.js:21
+msgid "Volcano plot"
+msgstr "Volcano plot"
+
+#: notre_application/static/javascript/reseau3d/figures.js:21
+msgid "Heatmap des métabolites : "
+msgstr "Metabolite heatmap: "
+
+#: notre_application/static/javascript/reseau3d/figures.js:21
+msgid "Heatmap des métabolites les plus changés : "
+msgstr "Heatmap of most changed metabolites: "
+
+#: notre_application/static/javascript/reseau3d/figures.js:21
+msgid "et"
+msgstr "and"
+
+#: notre_application/static/javascript/reseau3d/figures.js:31
+msgid "Aucun métabolite de cette voie n’est mesuré dans ce jeu de données."
+msgstr "No metabolite from this pathway is measured in this dataset."
+
+#: notre_application/static/javascript/reseau3d/figures.js:34
+msgid "Figure indisponible : "
+msgstr "Figure unavailable: "
+
+#: notre_application/static/javascript/reseau3d/figures.js:45
+msgid "Sous-exprimés significatifs"
+msgstr "Significantly down-regulated"
+
+#: notre_application/static/javascript/reseau3d/figures.js:45
+msgid "Sur-exprimés significatifs"
+msgstr "Significantly up-regulated"
+
+#: notre_application/static/javascript/reseau3d/figures.js:45
+msgid "Non significatifs"
+msgstr "Not significant"
+
+#: notre_application/static/javascript/reseau3d/figures.js:64
+#: notre_application/static/javascript/reseau3d/figures.js:65
+msgid "Seuil Fold Change"
+msgstr "Fold Change threshold"
+
+#: notre_application/static/javascript/reseau3d/figures.js:66
+msgid "Seuil p-value"
+msgstr "p-value threshold"
+
+#: notre_application/static/javascript/reseau3d/figures.js:72
+msgid "Volcano Plot des Métabolites"
+msgstr "Metabolite Volcano Plot"
+
+#: notre_application/static/javascript/reseau3d/figures.js:73
+msgid "log2(Fold Change)"
+msgstr "log2(Fold Change)"
+
+#: notre_application/static/javascript/reseau3d/figures.js:74
+msgid "-log10(p-value)"
+msgstr "-log10(p-value)"
+
+#: notre_application/static/javascript/reseau3d/figures.js:79
+msgid "Noms des significatifs"
+msgstr "Significant names"
+
+#: notre_application/static/javascript/reseau3d/figures.js:79
+msgid "Tous les noms"
+msgstr "All names"
+
+#: notre_application/static/javascript/reseau3d/figures.js:79
+msgid "Aucun nom"
+msgstr "No names"
+
+#: notre_application/static/javascript/reseau3d/figures.js:81
+msgid "Ce métabolite n’est pas dans le réseau affiché."
+msgstr "This metabolite is not in the displayed network."
+
+#: notre_application/static/javascript/reseau3d/scene.js:11
+msgid ""
+"La bibliothèque 3D n’a pas pu être chargée (connexion Internet nécessaire)."
+msgstr "The 3D library could not be loaded (Internet connection required)."
+
+#: notre_application/static/javascript/reseau3d/scene.js:22
+msgid ""
+"WebGL n’est pas disponible sur ce navigateur : le réseau 3D ne peut pas "
+"s’afficher."
+msgstr ""
+"WebGL is not available on this browser: the 3D network cannot be displayed."
+
+#: notre_application/static/javascript/reseau3d/scene.js:153
+#: notre_application/static/javascript/reseau3d/ui.js:87
+msgid " métabolites"
+msgstr " metabolites"
+
+#: notre_application/static/javascript/reseau3d/scene.js:153
+#: notre_application/static/javascript/reseau3d/ui.js:87
+msgid " réactions"
+msgstr " reactions"
+
+#: notre_application/static/javascript/reseau3d/scene.js:153
+msgid " liens"
+msgstr " links"
+
+#: notre_application/static/javascript/reseau3d/ui.js:22
+msgid "Cliquez sur un point du réseau."
+msgstr "Click on a point in the network."
+
+#: notre_application/static/javascript/reseau3d/ui.js:25
+msgid "Réaction "
+msgstr "Reaction "
+
+#: notre_application/static/javascript/reseau3d/ui.js:26
+msgid " gène(s) associé(s)"
+msgstr " associated gene(s)"
+
+#: notre_application/static/javascript/reseau3d/ui.js:32
+msgid "Non mesuré dans ce jeu de données."
+msgstr "Not measured in this dataset."
+
+#: notre_application/static/javascript/reseau3d/ui.js:34
+msgid "plus abondant en "
+msgstr "more abundant in "
+
+#: notre_application/static/javascript/reseau3d/ui.js:34
+msgid "pas de différence significative"
+msgstr "no significant difference"
+
+#: notre_application/static/javascript/reseau3d/ui.js:36
+msgid "log2 fold change"
+msgstr "log2 fold change"
+
+#: notre_application/static/javascript/reseau3d/ui.js:37
+msgid "Abondance moyenne"
+msgstr "Mean abundance"
+
+#: notre_application/static/javascript/reseau3d/ui.js:37
+msgid "contre"
+msgstr "vs"
+
+#: notre_application/static/javascript/reseau3d/ui.js:38
+msgid ", ajustée (BH) : "
+msgstr ", adjusted (BH): "
+
+#: notre_application/static/javascript/reseau3d/ui.js:41
+msgid ", centralité : "
+msgstr ", centrality: "
+
+#: notre_application/static/javascript/reseau3d/ui.js:43
+msgid "Voies métaboliques ("
+msgstr "Metabolic pathways ("
+
+#: notre_application/static/javascript/reseau3d/ui.js:72
+msgid "Métabolites concernés"
+msgstr "Concerned metabolites"
+
+#: notre_application/static/javascript/reseau3d/ui.js:72
+msgid "Les plus connectés de cette voie"
+msgstr "Most connected in this pathway"
+
+#: notre_application/static/javascript/reseau3d/ui.js:72
+msgid "Les plus connectés"
+msgstr "Most connected"
+
+#: notre_application/static/javascript/reseau3d/ui.js:94
+msgid "Plus abondant en "
+msgstr "More abundant in "
+
+#: notre_application/static/javascript/reseau3d/ui.js:95
+msgid "Mesuré, sans différence nette"
+msgstr "Measured, no clear difference"
+
+#: notre_application/static/javascript/reseau3d/ui.js:95
+msgid "Non mesuré dans ce jeu"
+msgstr "Not measured in this dataset"
+
+#: notre_application/static/javascript/reseau3d/ui.js:96
+msgid "La taille d’un point suit |log2FC|."
+msgstr "Point size follows |log2FC|."
+
+#: notre_application/static/javascript/reseau3d/ui.js:97
+msgid "Chargez un jeu de données pour colorer le réseau selon la condition."
+msgstr "Load a dataset to color the network by condition."
+
+#: notre_application/static/javascript/reseau3d/ui.js:98
+msgid "Réaction (enzyme)"
+msgstr "Reaction (enzyme)"
+
+#: notre_application/static/javascript/reseau3d/ui.js:110
+msgid "Aucun métabolite ne correspond à « "
+msgstr "No metabolite matches \""
+
+msgid "Condition"
+msgstr "Condition"
+
+msgid "Profil multi-conditions"
+msgstr "Multi-condition profile"

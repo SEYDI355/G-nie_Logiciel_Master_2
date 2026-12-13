@@ -1,0 +1,95 @@
+{% load i18n %}
+<!-- À GAUCHE : figures, conditions et options d'affichage (3D / 2D) -->
+<aside class="labo-gauche panel" aria-label="{% trans 'Analyses' %}">
+  <div class="labo-panneau-tete">
+    <span class="fonction-etiquette">{% trans "Visualisation" %}</span>
+    <h1>{% trans "Réseau métabolique" %}</h1>
+    <p class="muted">{% blocktrans %}Métabolites KEGG de <em>Paramacrobiotus metropolitanus</em>.{% endblocktrans %}</p>
+  </div>
+
+  <div class="groupe-outils" role="group" aria-label="{% trans 'Figure affichée' %}">
+    <button type="button" class="outil" data-outil="reseau" aria-pressed="true">
+      <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-cube"/></svg>
+      <span>{% trans "Réseau 3D" %}</span>
+    </button>
+    <button type="button" class="outil-2d" id="ouvrir-2d" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
+      <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-graphe"/></svg>
+      <span>{% trans "Réseau 2D" %}</span>
+    </button>
+    <button type="button" class="outil" data-outil="volcano" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
+      <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-volcano"/></svg>
+      <span>{% trans "Volcano plot" %}</span>
+    </button>
+    <button type="button" class="outil" data-outil="heatmap" aria-pressed="false"{% if not dataset %} disabled{% endif %}>
+      <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-heatmap"/></svg>
+      <span>{% trans "Heatmap" %}</span>
+    </button>
+  </div>
+
+  <fieldset class="groupe-conditions" id="groupe-conditions"{% if not dataset %} disabled{% endif %}>
+    <legend>{% trans "Condition étudiée" %}</legend>
+    <label class="ligne"><input type="radio" name="vue" value="ref"> <span id="lib-ref">{% trans "Condition de référence" %}</span></label>
+    <label class="ligne"><input type="radio" name="vue" value="cond"> <span id="lib-cond">{% trans "Condition comparée" %}</span></label>
+    <label class="ligne"><input type="radio" name="vue" value="cmp" checked> {% trans "Comparaison des deux" %}</label>
+    <label for="cond-comparee" id="etiquette-cond-comparee" hidden>{% trans "Condition comparée" %}</label>
+    <select id="cond-comparee"></select>
+    <div id="bloc-multi-conds" class="bloc-multi-conds" hidden>
+      <label class="ligne">
+        <input type="checkbox" id="opt-multi-conds">
+        <span>{% trans "Comparer plusieurs conditions" %}</span>
+      </label>
+      <div id="liste-multi-conds" class="liste-multi-conds" hidden></div>
+    </div>
+    <p class="aide-champ" id="aide-condition">{% trans "Importez ou chargez un jeu de données pour comparer deux conditions." %}</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>{% trans "Affichage" %}</legend>
+    <label for="filtre-voie">{% trans "Voie métabolique" %}</label>
+    <select id="filtre-voie"><option value="-1">{% trans "Toutes les voies" %}</option></select>
+
+    <div class="options-3d">
+      <label class="ligne"><input type="checkbox" id="opt-reactions"> {% trans "Ajouter les réactions (enzymes)" %}</label>
+      <label class="ligne"><input type="checkbox" id="opt-masquer"> {% trans "Masquer ce qui n’est pas concerné" %}</label>
+      <label class="ligne"><input type="checkbox" id="opt-rotation"> {% trans "Rotation automatique" %}</label>
+      <button type="button" class="btn btn-secondaire btn-petit btn-plein" id="recentrer">{% trans "Recentrer la vue" %}</button>
+    </div>
+
+    {% if dataset %}
+    <div class="options-2d">
+      <label for="filtre-voie-2">{% trans "Fusionner avec une 2e voie" %}</label>
+      <select id="filtre-voie-2" disabled><option value="-1">{% trans "Aucune" %}</option></select>
+      <label for="reseau2d-mode">{% trans "Mode du graphe" %}</label>
+      <select id="reseau2d-mode">
+        <option value="bipartite">{% trans "Biparti (Métabolites + Réactions)" %}</option>
+        <option value="monopartite">{% trans "Monoparti (Métabolites seuls)" %}</option>
+      </select>
+      <label for="reseau2d-disposition">{% trans "Disposition" %}</label>
+      <select id="reseau2d-disposition">
+        <option value="preset">{% trans "Coordonnées KEGG (par voie)" %}</option>
+        <option value="cose">{% trans "Force (CoSE)" %}</option>
+        <option value="concentric">{% trans "Concentrique (Centralité)" %}</option>
+        <option value="breadthfirst">{% trans "Hiérarchique" %}</option>
+      </select>
+      <label for="reseau2d-couleur">{% trans "Couleur" %}</label>
+      <select id="reseau2d-couleur">
+        <option value="log2fc">{% trans "Log2 Fold Change (Bleu / Rouge)" %}</option>
+        <option value="value">{% trans "Abondance moyenne" %}</option>
+        <option value="default">{% trans "Mesuré vs Inféré (KEGG)" %}</option>
+        <option value="betweenness">{% trans "Centralité NetworkX (Hubs)" %}</option>
+      </select>
+      <label for="reseau2d-taille">{% trans "Taille" %}</label>
+      <select id="reseau2d-taille">
+        <option value="log2fc">{% trans "Proportionnelle à |Log2FC|" %}</option>
+        <option value="value">{% trans "Proportionnelle à l'abondance" %}</option>
+        <option value="degree">{% trans "Proportionnelle au degré" %}</option>
+        <option value="fixed">{% trans "Fixe" %}</option>
+      </select>
+      <label class="ligne"><input type="checkbox" id="reseau2d-masquer-cofacteurs" checked> {% trans "Masquer cofacteurs" %}</label>
+      <label class="ligne"><input type="checkbox" id="reseau2d-pmeo-seulement"> {% trans "pmeo uniquement" %}</label>
+    </div>
+    {% endif %}
+  </fieldset>
+
+  <div id="legende" class="legende-reseau options-3d" aria-label="{% trans 'Légende' %}"></div>
+</aside>

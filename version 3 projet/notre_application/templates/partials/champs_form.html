@@ -1,0 +1,9 @@
+{{ form.non_field_errors }}
+{% for field in form %}
+  <div class="champ{% if field.field.widget.input_type == 'file' %} zone-depot{% endif %}">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<p class="aide-champ">{{ field.help_text }}</p>{% endif %}
+    {{ field.errors }}
+  </div>
+{% endfor %}

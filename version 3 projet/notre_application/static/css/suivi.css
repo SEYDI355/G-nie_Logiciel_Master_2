@@ -1,0 +1,130 @@
+/* ===== Page Suivi ===== */
+.suivi-conteneur { max-width: 1320px; margin: 0 auto; }
+.page-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.page-entete h1 { font-size: 32px; margin: 10px 0 6px; }
+.page-entete p { max-width: 65ch; font-size: 15.5px; }
+
+.suivi-grille {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.suivi-formulaire { position: sticky; top: 92px; }
+.panel-tete { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.panel-tete p { font-size: 14px; }
+
+.entete-liste { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.entete-liste-titre { display: flex; align-items: center; gap: 10px; }
+.entete-liste-titre h2 { margin: 0; }
+.compteur-pill { font-family: var(--font-mono); color: var(--muted); background: #e9efec; }
+
+.puces { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 20px; }
+.puces a {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--panel);
+  transition: all .15s ease;
+}
+.puces a:hover { border-color: var(--moss); color: var(--ink); }
+.puces a[aria-current="true"] {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 3px 10px -3px rgba(33, 81, 43, .4);
+}
+
+.journal { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.journal-carte {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+.journal-carte:hover { box-shadow: var(--shadow-sm); }
+.journal-importation { border-left-color: #4f86b8; }
+.journal-pretraitement { border-left-color: #8b68ad; }
+.journal-analyse { border-left-color: #c98b1d; }
+.journal-visualisation { border-left-color: #3e7b45; }
+.journal-note { border-left-color: #6b7d76; }
+
+.journal-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.journal-haut-droite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.journal-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.journal-actions form { margin: 0; }
+.journal-edition {
+  border-color: var(--moss);
+  background: var(--moss-tint);
+  box-shadow: var(--shadow-sm);
+}
+.suivi-actions-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.suivi-actions-form .btn-plein { flex: 1; width: auto; }
+.journal time {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.journal-titre { display: block; font-size: 16px; color: var(--ink); line-height: 1.4; }
+.journal-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.meta-pill {
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+.details {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+  white-space: pre-line;
+}
+.etat-vide { text-align: center; padding: 36px 24px; }
+
+.badge-analyse { background: #faeccd; color: #785008; }
+.badge-visualisation { background: #d6eedc; color: #1d5428; }
+.badge-importation { background: #dcebfa; color: #224d78; }
+.badge-pretraitement { background: #ece1f5; color: #543273; }
+.badge-note { background: #e8eeeb; color: #3a4a44; }
+
