@@ -53,6 +53,11 @@ python manage.py migrate
 SQLite peut très bien être supprimée, il s'agit uniquement des modifications faites par l'utilisateur. 
 Et migrate est chargée de la réinitialiser, autrement des erreurs seront présentes lors des modifications. 
 
+## Fichiers CSV à importer
+
+- **Matrice** : il faut une colonnes `metabolite` (nom) et, de préférence, `kegg_id` (ex. C00031), puis une colonne par échantillon.
+- **Conditions** : il faut une colonnes `sample` et `condition`. Au moins 3 échantillons par condition. La condition de référence est reconnue parmi : actif, vie, vivant, control, hydraté, témoin.
+
 
 ## charger une autre espèce
 
