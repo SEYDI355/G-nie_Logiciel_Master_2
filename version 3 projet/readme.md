@@ -54,8 +54,17 @@ SQLite peut très bien être supprimée, il s'agit uniquement des modifications 
 Et migrate est chargée de la réinitialiser, autrement des erreurs seront présentes lors des modifications. 
 
 
+## charger une autre espèce
 
+Techniquement, il suffit de modifier l'identifiant de la base kegg pour ajouter une autre espèce à ce graphe, le chargement des données est fait "hors ligne" dans la partie "scripts/", 
+il peut être lancé indépendament de l'application mais aucun bouton n'est prévu pour dans l'interface graphique. 
 
+## Noms des métabolites
 
+Le fichier KEGG fourni n'a pas de noms de composés : seuls 51 métabolites courants ont un nom lisible, les autres s'affichent par leur identifiant.
+Avec Internet si kegg met à jour ces métabolites, il sera possible de relancer : `python scripts/completer_noms_kegg.py` (pour le 2D) puis `python scripts/preparer_reseau_3d.py` (pour le 3D).
 
+## Données de démonstration
+
+Le bouton « Charger la démonstration » crée des mesures **simulées** pour tester le site, elles sont générées par IA et ne sont pas biologiquement fiables.
 
