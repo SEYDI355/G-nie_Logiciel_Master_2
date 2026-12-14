@@ -39,9 +39,23 @@ Une application web  pour explorer comment le métabolisme du tardigrade (*Param
 ## Lancer le projet localement
 
 1. Ouvrir un terminal dans le dossier `version 3 projet`.
-2. Activer votre environnement Python (si vous en utilisez un).
+2. Activer votre environnement Python.
 3. exécuter le python de démarrage :
    ```bash
    python manage.py runserver
    ```
 4. Ouvrir le navigateur (en général à l'adresse `http://127.0.0.1:8000/`).
+
+(si les données sqlite ont été supprimées, on doit lancer le script : 
+```
+python manage.py migrate
+```
+SQLite peut très bien être supprimée, il s'agit uniquement des modifications faites par l'utilisateur. 
+Et migrate est chargée de la réinitialiser, autrement des erreurs seront présentes lors des modifications. 
+
+
+
+
+
+
+
